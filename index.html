@@ -235,7 +235,7 @@ footer p{font-size:15px;color:var(--mute);margin-top:12px}footer .contacts{margi
 <label class="f" id="w-model2" hidden>Втори модел<select id="model2" autocomplete="off"></select></label>
 <label class="f" id="w-insta2" hidden>Надпис на втората плоча<input id="insta2" maxlength="32" placeholder="същият като на първата"></label>
 <p id="more" hidden>Ако искаш различни модели, напиши ги в текста на поръчката.</p>
-<div id="w-photo" hidden><b>Снимки на машината (по желание)</b>
+<div id="w-photo" hidden><b>Снимки (по желание)</b>
 <div id="up" hidden><label class="btn line add">Добави снимки<input type="file" id="files" accept="image/*" multiple></label></div>
 <div id="thumbs"></div><p id="pt" role="status"></p></div>
 <div class="sum"><span>Общо без доставка</span><output id="tot"></output></div>
@@ -343,7 +343,7 @@ const draw=()=>{
  const two=n===2,m2=two&&!c&&M.find(x=>x[0]===$('model2').value&&x!==m),c2=two&&c&&!!$('body2').value;
  $('w-model2').hidden=!two||c;$('w-insta2').hidden=!two||!on;$('more').hidden=n<3;const n1=on?v('insta')||ex:'',n2=on?v('insta2')||n1:'',p2=m2||(two&&on&&v('insta2')&&m);$('pic2').hidden=!p2;if(p2)pic('2',p2,n2);
  $('w-custom2').hidden=!two||!c;[...$('w-custom2').children].slice(1).forEach(e=>e.hidden=!c2);$('plate2').hidden=!c2;
- $('w-photo').hidden=!c||!(ORDER_URL||byMail);
+ $('w-photo').hidden=!(ORDER_URL||byMail);
  $('w-custom').hidden=!c;$('w-model').hidden=c;$('w-insta').hidden=!on;$('pvw').hidden=$('zoom').hidden=!c;$('pic').hidden=c;
  if(c){plate('',n1);if(c2)plate('2',n2);
   $('cap').textContent='Чертежът и размерите тук са примерни. На твоята плоча ще са на твоята машина.'}
@@ -358,7 +358,7 @@ const draw=()=>{
   if(k!=='ready')L.push((i2?'Надпис 1: ':'Надпис горе: ')+i1);if(i2)L.push('Надпис 2: '+i2)}
  L.push('Брой: '+n,'Общо: '+eur(tot)+' без доставка');$('msg').value=L.join('\n');edited=false;$('st').textContent='';$('go').hidden=true};
 // СНИМКИ от клиента: смаляват се в браузъра до 1600 px и тръгват заедно с поръчката. Работи само със свързана таблица.
-const MAX=4,photos=[],PT='До '+MAX+' снимки: отпред, отстрани, отзад и отгоре. Ползваме ги само за твоя чертеж.';
+const MAX=4,photos=[],PT='До '+MAX+' снимки. За плоча по поръчка най-полезни са отпред, отстрани, отзад и отгоре. Ползваме ги само за твоята поръчка.';
 $('pt').textContent=ORDER_URL?PT:'Прикачи ги в писмото, преди да го изпратиш. Най-полезни са отпред, отстрани, отзад и отгоре.';$('up').hidden=!ORDER_URL;
 const small=async f=>{const u=URL.createObjectURL(f);
  try{const i=new Image();i.src=u;await i.decode();const k=Math.min(1,1600/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');
@@ -411,7 +411,7 @@ const letter=async()=>{
 const send=async()=>{
  if(!ready())return;
  if(loading){$('st').textContent='Изчакай снимките да се заредят и натисни пак.';return}
- const k=kind(),n=Number($('qty').value),pay=document.querySelector('[name=p]:checked').value,data={kind:k,qty:n,total:Math.floor(n/2)*TWO[k]+n%2*PRICE[k],details:v('msg'),name:v('name'),phone:v('phone'),city:v('city'),office:v('office'),payment:pay,photos:k==='custom'?photos.map(p=>p.split(',')[1]):[]},key=JSON.stringify(data);
+ const k=kind(),n=Number($('qty').value),pay=document.querySelector('[name=p]:checked').value,data={kind:k,qty:n,total:Math.floor(n/2)*TWO[k]+n%2*PRICE[k],details:v('msg'),name:v('name'),phone:v('phone'),city:v('city'),office:v('office'),payment:pay,photos:photos.map(p=>p.split(',')[1])},key=JSON.stringify(data);
  if(key!==sent){sent=key;sid=Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join('')}
  const ac=new AbortController(),t=setTimeout(()=>ac.abort(),data.photos.length?120000:30000);
  busy=true;$('send').disabled=true;$('send').textContent='Изпращаме…';$('st').textContent='';
