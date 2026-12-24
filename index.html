@@ -2,7 +2,7 @@
 <html lang="bg"><head><meta charset="utf-8">
 <title>Blueprint плочи</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="3D принтирани релефни плочи с чертеж на твоята кола или мотор. Готови модели от 19,99 €, плоча по поръчка 27,99 €.">
+<meta name="description" content="3D принтирани релефни плочи с чертеж на твоята кола или мотор. Готови модели от 10,00 €, плоча по поръчка 15,00 €.">
 <meta name="theme-color" content="#111417">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="bg_BG">
@@ -61,16 +61,21 @@ nav a:first-child{font:800 24px var(--cond);margin-right:auto;gap:10px}nav svg{f
 /* Модели */
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 40px;margin-bottom:32px}
 #grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px}
-#grid article{grid-column:span 2;background:var(--dark);color:var(--ink);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}#grid article:nth-child(-n+4){grid-column:span 3}
+#grid article{grid-column:span 2;background:var(--dark);color:var(--ink);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}#grid article:nth-child(-n+2){grid-column:span 3}
 #grid .z{display:block;position:relative;width:100%;padding:0;border:0;background:#000;cursor:zoom-in}
 #grid .z:focus-visible{outline-color:var(--acc);outline-offset:-3px}
 #grid img{width:100%;aspect-ratio:4/3;object-fit:cover}
-#grid .z span{position:absolute;right:10px;bottom:10px;padding:6px 12px;border-radius:4px;background:rgba(17,20,23,.88);color:var(--ink);font:600 15px var(--sans)}
+#grid .z span{position:absolute;right:0;top:0;padding:3px 10px;border-radius:4px;background:rgba(17,20,23,.88);color:var(--ink);font:600 15px var(--sans)}
 #grid .r{display:flex;flex:1;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px 18px}
 #grid small{display:block;margin-top:3px;font-size:15px;color:var(--mute)}
 #grid .btn{flex:none;min-height:44px;padding:8px 16px;font-size:16px}
-@media(max-width:560px){#grid article,#grid article:nth-child(-n+4){grid-column:1/-1}}
-@media(min-width:561px) and (max-width:900px){#grid article:nth-child(n+5) .r{flex-direction:column;align-items:flex-start}}
+@media(min-width:561px){#grid.car article:nth-child(n){grid-column:span 2}}
+#cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+#cats button{min-height:44px;padding:8px 18px;border:2px solid var(--dark);border-radius:4px;background:none;color:inherit;font:700 16px var(--sans);cursor:pointer;touch-action:manipulation}
+#cats button[aria-pressed=true]{background:var(--dark);color:var(--ink)}
+@media(max-width:400px){#cats{gap:6px}#cats button{padding:8px 12px}}
+@media(max-width:560px){#grid article,#grid article:nth-child(-n+2){grid-column:1/-1}}
+@media(min-width:561px) and (max-width:900px){#grid article:nth-child(n+3) .r,#grid.car .r{flex-direction:column;align-items:flex-start}}
 dialog{max-width:min(1040px,94vw);padding:12px;border:0;border-radius:4px;background:var(--paper);color:var(--dark)}dialog::backdrop{background:rgba(8,10,12,.9)}
 dialog img{max-height:76vh;width:auto;margin:auto}dialog div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px}dialog b{font:800 22px var(--cond)}
 
@@ -100,8 +105,9 @@ dialog img{max-height:76vh;width:auto;margin:auto}dialog div{display:flex;justif
 #order{color-scheme:dark;background:var(--bg2);border-top:1px solid var(--line)}
 #order .in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
 #order .view{position:sticky;top:84px}
-#pv,#ph{width:100%;display:block;background:#000}#ph{aspect-ratio:4/3;object-fit:cover}#pv{height:auto}
-#pv text{fill:#ececec;font-family:'Sofia Sans','Arial',sans-serif;font-weight:700}
+#ph,#ph2{width:100%;background:#000;aspect-ratio:4/3;object-fit:cover}#ph2{margin-top:10px}#more{font-size:15px;color:var(--mute)}
+.plate{position:relative;background:#000;aspect-ratio:1219/800}.plate+.plate{margin-top:10px}.plate>img,.plate>svg{position:absolute;inset:0;display:block;width:100%;height:100%}
+.plate text{fill:#ececec;font-family:'Sofia Sans','Arial',sans-serif;font-weight:700}
 #zoom{display:none;width:100%;margin-top:12px}
 #cap{margin-top:14px;font-size:15px;color:var(--mute)}
 #order .head{grid-column:1/-1}#order .head p{margin-top:10px}
@@ -111,6 +117,7 @@ form{display:grid;gap:16px;scroll-margin-top:12px}fieldset{border:0;padding:0;ma
 input[type=radio]{accent-color:var(--acc);width:20px;height:20px;margin:0;flex:none}
 .f{display:grid;gap:5px;font-weight:600;font-size:15px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .f input,.f select,.f textarea{width:100%;min-height:46px;padding:9px 12px;border:2px solid #66717c;border-radius:4px;background:#0f1215;color:var(--ink);font:16px var(--sans)}
+.f ::placeholder{color:#8f9aa5;opacity:1}
 .sum{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);padding-top:14px;font-weight:700}
 .sum output{font:800 44px/1 var(--cond);color:var(--acc)}
 #msg{min-height:150px}#st{font-size:16px}
@@ -118,7 +125,7 @@ input[type=radio]{accent-color:var(--acc);width:20px;height:20px;margin:0;flex:n
 .contacts{display:flex;flex-wrap:wrap;gap:0 20px;font-size:15px;color:var(--mute)}
 .contacts a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-underline-offset:4px;overflow-wrap:anywhere}
 @media(max-width:680px){#order .in{grid-template-columns:minmax(0,1fr)}#order .view{position:static}
-#zoom{display:flex}#pvw.big{overflow-x:auto;overscroll-behavior-x:contain}#pvw.big #pv{width:860px;max-width:none}}
+#zoom{display:flex}#pvw.big{overflow-x:auto;overscroll-behavior-x:contain}#pvw.big .plate{width:860px}}
 @media(max-width:400px){.two{grid-template-columns:minmax(0,1fr)}}
 
 /* Цени и стъпки */
@@ -145,7 +152,8 @@ footer p{font-size:15px;color:var(--mute);margin-top:12px}footer .contacts{margi
 </div></header>
 
 <section class="band paper" id="models"><div class="in">
-<div class="top"><h2>Готови модели</h2><p class="lead">Всеки готов модел е 19,99 €. Две плочи са 35,99 €.</p></div>
+<div class="top"><h2>Готови модели</h2><p class="lead">Всеки готов модел е 10,00 €. Две плочи са 18,00 €. Показани са чертежите, които печатаме.</p></div>
+<div id="cats" role="group" aria-label="Категории"><button type="button" data-c="" aria-pressed="true">Всички</button><button type="button" data-c="car" aria-pressed="false">Коли</button><button type="button" data-c="moto" aria-pressed="false">Мотоциклети</button></div>
 <div id="grid"></div></div></section>
 <dialog id="dlg" aria-label="Плоча отблизо"><img id="di" alt=""><div><b id="dn"></b><button class="btn" type="button">Затвори</button></div></dialog>
 
@@ -172,28 +180,31 @@ footer p{font-size:15px;color:var(--mute);margin-top:12px}footer .contacts{margi
 <div class="head"><h2>Направи своята плоча</h2><p class="lead">Попълни данните и виж как ще изглежда надписът.</p></div>
 <div class="view">
 <div class="frame"><div id="pvw">
-<svg id="pv" viewBox="0 0 1219 800" role="img" aria-label="Преглед на плочата с твоите данни"><image id="bg" width="1219" height="800"/>
-<text id="t0" x="560" y="72" font-size="28" text-anchor="middle"></text><text id="t1" x="36" y="712" font-size="26"></text><text id="t2" x="36" y="745" font-size="21"></text><text id="t3" x="36" y="776" font-size="21"></text><text id="t4" x="412" y="745" font-size="21"></text><text id="t5" x="412" y="776" font-size="21"></text><text id="t6" x="1003" y="748" font-size="48" text-anchor="middle"></text></svg>
+<div id="plate" class="plate"><img id="bg" alt="" hidden><svg id="pv" viewBox="0 0 1219 800" role="img" aria-label="Преглед на плочата с твоите данни">
+<text id="t0" x="560" y="72" font-size="28" text-anchor="middle"></text><text id="t1" x="36" y="712" font-size="26"></text><text id="t2" x="36" y="745" font-size="21"></text><text id="t3" x="36" y="776" font-size="21"></text><text id="t4" x="412" y="745" font-size="21"></text><text id="t5" x="412" y="776" font-size="21"></text><text id="t6" x="1003" y="748" font-size="48" text-anchor="middle"></text></svg></div>
 </div>
-<img id="ph" width="1000" height="750" hidden alt=""></div>
+<img id="ph" width="1000" height="750" hidden alt=""><img id="ph2" width="1000" height="750" hidden alt=""></div>
 <button class="btn line" id="zoom" type="button">Увеличи прегледа</button>
 <p id="cap"></p></div>
 <form id="fm">
 <fieldset><legend>Какво поръчваш</legend>
-<label class="opt3"><input type="radio" name="k" id="k-custom" value="custom" checked>По поръчка, твоята машина<b>27,99 €</b></label>
-<label class="opt3"><input type="radio" name="k" id="k-name" value="name">Готов модел с твоето име<b>22,99 €</b></label>
-<label class="opt3"><input type="radio" name="k" id="k-ready" value="ready">Готов модел<b>19,99 €</b></label></fieldset>
+<label class="opt3"><input type="radio" name="k" id="k-custom" value="custom" checked>По поръчка, твоята машина<b>15,00 €</b></label>
+<label class="opt3"><input type="radio" name="k" id="k-name" value="name">Готов модел с твоето име<b>12,50 €</b></label>
+<label class="opt3"><input type="radio" name="k" id="k-ready" value="ready">Готов модел<b>10,00 €</b></label></fieldset>
 <label class="f" id="w-model">Модел<select id="model"></select></label>
 <div id="w-custom" style="display:grid;gap:16px">
-<label class="f">Примерен чертеж за прегледа<select id="body"><option value="superb">Седан / лифтбек</option><option value="rav4">Джип / кросоувър</option></select></label>
-<label class="f">Марка, модел и година<input id="car" maxlength="44" value="Skoda Superb 2.0 TDI (2026)"></label>
-<label class="f">Голям надпис долу вдясно<input id="big" maxlength="20" value="Škoda Superb"></label>
-<div class="two"><label class="f">Двигател<input id="eng" maxlength="34" value="2.0 TDI (1968 cc)"></label><label class="f">Мощност<input id="pow" maxlength="30" value="142 kW / 193 hp"></label>
-<label class="f">Въртящ момент<input id="tor" maxlength="30" value="400 Nm"></label><label class="f">Макс. скорост<input id="spd" maxlength="20" value="238 km/h"></label></div></div>
-<label class="f" id="w-insta">Instagram име или друг надпис горе<input id="insta" maxlength="32" value="insta-твоето_име"></label>
+<label class="f">Примерен чертеж за прегледа<select id="body"><optgroup label="Коли"><option value="superb">Седан / лифтбек</option><option value="passat">Комби</option><option value="rav4">Джип / кросоувър</option></optgroup><optgroup label="Мотоциклети"><option value="derbi">Мотоциклет с двигател</option><option value="ultrabee">Електрически мотоциклет</option></optgroup></select></label>
+<label class="f">Марка, модел и година<input id="car" maxlength="44"></label>
+<label class="f">Голям надпис долу вдясно<input id="big" maxlength="20"></label>
+<div class="two"><label class="f">Двигател<input id="eng" maxlength="34"></label><label class="f">Мощност<input id="pow" maxlength="30"></label>
+<label class="f">Въртящ момент<input id="tor" maxlength="30"></label><label class="f">Макс. скорост<input id="spd" maxlength="20"></label></div></div>
+<label class="f" id="w-insta">Instagram име или друг надпис горе<input id="insta" maxlength="32" placeholder="напр. insta-твоето_име"></label>
 <label class="f">Брой<input id="qty" type="number" inputmode="numeric" min="1" max="20" value="1"></label>
+<label class="f" id="w-model2" hidden>Втори модел<select id="model2" autocomplete="off"></select></label>
+<label class="f" id="w-insta2" hidden>Надпис на втората плоча<input id="insta2" maxlength="32" placeholder="същият като на първата"></label>
+<p id="more" hidden>Ако искаш различни модели, напиши ги в текста на поръчката.</p>
 <div class="sum"><span>Общо без доставка</span><output id="tot"></output></div>
-<label class="f">Текст на поръчката<textarea id="msg" readonly></textarea></label>
+<label class="f">Текст на поръчката (можеш да го допълниш)<textarea id="msg"></textarea></label>
 <button class="btn" type="submit">Копирай поръчката</button>
 <p id="st" role="status"></p>
 <div id="go" hidden></div>
@@ -201,10 +212,10 @@ footer p{font-size:15px;color:var(--mute);margin-top:12px}footer .contacts{margi
 </form></div></section>
 
 <section class="band" id="prices"><div class="in"><h2>Цени</h2><ul>
-<li><h3>Готов модел</h3><p>Един от седемте чертежа горе, без Instagram име.</p><b>19,99 €</b></li>
-<li><h3>Два готови модела</h3><p>Еднакви или различни, по твой избор.</p><b>35,99 €</b></li>
-<li><h3>Готов модел с име</h3><p>Добавяме Instagram име или друг надпис.</p><b>22,99 €</b></li>
-<li><h3>По поръчка</h3><p>Нов чертеж на твоята кола или мотор, с твоите данни и име.</p><b>27,99 €</b></li></ul></div></section>
+<li><h3>Готов модел</h3><p>Един от осемте чертежа горе, без Instagram име.</p><b>10,00 €</b></li>
+<li><h3>Два готови модела</h3><p>Еднакви или различни, по твой избор.</p><b>18,00 €</b></li>
+<li><h3>Готов модел с име</h3><p>Добавяме Instagram име или друг надпис. Две плочи са 23,00 €.</p><b>12,50 €</b></li>
+<li><h3>По поръчка</h3><p>Нов чертеж на твоята кола или мотор, с твоите данни и име. Две плочи са 28,00 €.</p><b>15,00 €</b></li></ul></div></section>
 
 <section class="band paper"><div class="in"><h2>От поръчката до плочата</h2><ol class="how">
 <li><h3>Пращаш данните</h3><p>Копираш поръчката от формата и ни я изпращаш. Доставката и плащането уточняваме там.</p></li>
@@ -219,14 +230,34 @@ const CONTACT={
  instagram:'', // само името, без @
  viber:''      // телефон, напр. 0888123456 или +359888123456
 };
-// ЦЕНИ в евроцентове (1999 = 19,99 €). Смени ги и в текста на страницата.
-const PRICE={ready:1999,two:3599,name:2299,custom:2799};
-// МОДЕЛИ: файл на снимката без .jpg, име, описание, ширина и височина на снимката
-const M=[['signum','Opel Signum','1.9 CDTI, 2007',1000,750],['golf','VW Golf Mk5','1.6 MPI',900,675],['ultrabee','Sur-Ron Ultra Bee','HP, 2026',740,555],['derbi','Derbi Senda 50','49,9 cc',810,607],['baleno','Suzuki Baleno','1.6, 1999',700,525],['superb','Škoda Superb','2.0 TDI, 2026, дигитален чертеж',1000,750],['rav4','Toyota RAV4','Plug-In Hybrid, 2024, дигитален чертеж',1000,750]];
+// ЦЕНИ в евроцентове (1250 = 12,50 €). Смени ги и в текста на страницата.
+const PRICE={ready:1000,name:1250,custom:1500};
+const TWO={ready:1800,name:2300,custom:2800}; // цена за две плочи от същия вид
+// МОДЕЛИ: файл на снимката без .jpg, име, описание, ширина и височина на снимката, категория (car или moto)
+const M=[['signum-plate','Opel Signum','1.9 CDTI, 2007',1000,750,'car'],['golf-plate','VW Golf Mk5','1.6 MPI',1000,750,'car'],['ultrabee-plate','Sur-Ron Ultra Bee','HP, 2026',1000,750,'moto'],['derbi-plate','Derbi Senda 50','49,9 cc',1000,750,'moto'],['baleno-plate','Suzuki Baleno','1.6, 1999',1000,750,'car'],['superb','Škoda Superb','2.0 TDI, 2026',1000,750,'car'],['rav4','Toyota RAV4','Plug-In Hybrid, 2024',1000,750,'car'],['passat','VW Passat Variant','B6 2.0 TDI',1000,750,'car']];
 
 const $=i=>document.getElementById(i),eur=c=>(c/100).toFixed(2).replace('.',',')+' €';
-$('grid').innerHTML=M.map(([f,n,d,w,h])=>`<article><button class="z" type="button" data-z="${f}" aria-label="Увеличи снимката на ${n}"><img src="${f}.jpg" width="${w}" height="${h}" alt="Плоча с чертеж на ${n}" loading="lazy"><span>Увеличи</span></button><div class="r"><div><h3>${n}</h3><small>${d}</small></div><button class="btn" type="button" data-m="${f}" aria-label="Поръчай ${n}">Поръчай</button></div></article>`).join('');
-$('model').innerHTML=M.map(([f,n])=>`<option value="${f}">${n}</option>`).join('');
+const show=c=>{$('grid').className=c;$('grid').innerHTML=M.filter(m=>!c||m[5]===c).map(([f,n,d,w,h])=>`<article><button class="z" type="button" data-z="${f}" aria-label="Увеличи снимката на ${n}"><img src="${f}.jpg" width="${w}" height="${h}" alt="Плоча с чертеж на ${n}" loading="lazy"><span>Увеличи</span></button><div class="r"><div><h3>${n}</h3><small>${d}</small></div><button class="btn" type="button" data-m="${f}" aria-label="Поръчай ${n}">Поръчай</button></div></article>`).join('')};
+show('');
+$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(b.dataset.c);$('cats').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('model').innerHTML=[['Коли','car'],['Мотоциклети','moto']].map(([l,c])=>`<optgroup label="${l}">${M.filter(m=>m[5]===c).map(([f,n])=>`<option value="${f}">${n}</option>`).join('')}</optgroup>`).join('');
+
+$('model2').innerHTML='<option value="">Същият като първия</option>'+$('model').innerHTML;
+
+// ПРИМЕРНИ ЧЕРТЕЖИ за прегледа: размер, места на надписите (горен x, y, ширина; втора колона x; голям надпис x) и примерни данни
+const LOW=[712,745,776,748],HIGH=[739,772,805,778];
+const T={
+ superb:{w:1219,h:800,y:LOW,top:[560,72,500],x4:412,x6:1003,d:{car:'Skoda Superb 2.0 TDI (2026)',big:'Škoda Superb',eng:'2.0 TDI (1968 cc)',pow:'142 kW / 193 hp',tor:'400 Nm',spd:'238 km/h'}},
+ passat:{w:1248,h:832,y:HIGH,top:[560,72,500],x4:420,x6:1030,d:{car:'VW Passat B6 2.0 TDI',big:'VW Passat',eng:'2.0 TDI (1968 cc)',pow:'103 kW / 140 hp',tor:'320 Nm',spd:'206 km/h'}},
+ rav4:{w:1248,h:832,y:HIGH,top:[560,72,500],x4:420,x6:1030,d:{car:'Toyota RAV4 Plug-In Hybrid (2024)',big:'Toyota RAV4',eng:'2.5L PHEV',pow:'225 kW / 306 hp',tor:'227 Nm',spd:'180 km/h'}},
+ derbi:{w:1219,h:800,y:LOW,top:[500,54,290],x4:440,x6:1003,d:{car:'Derbi Senda 50cc',big:'Senda 50',eng:'49.9cc 2-Stroke',pow:'',tor:'',spd:'75+ km/h'}},
+ ultrabee:{w:1219,h:800,y:LOW,top:[500,54,290],x4:412,x6:1003,lab:'Motor: ',d:{car:'Sur-Ron Ultra Bee HP (2026)',big:'Ultra Bee',eng:'PMSM Hairpin 72V',pow:'24.5 kW (33.3 hp)',tor:'520 Nm (at wheel)',spd:'95 km/h'}}};
+// Полетата са празни: примерните данни се виждат в сиво и в прегледа, докато клиентът не напише своите
+const hint=s=>{const t=T[$('body'+s).value];if(t)for(const i in t.d)$(i+s).placeholder=t.d[i]?'напр. '+t.d[i]:'напиши тук'};
+// Втора плоча по поръчка: копие на полетата и на прегледа, със същите id и „2“ накрая
+for(const id of ['w-custom','plate']){const c=$(id).cloneNode(true);c.id+='2';c.hidden=true;c.querySelectorAll('[id]').forEach(e=>e.id+='2');id==='plate'?$(id).after(c):$('w-model2').before(c)}
+{const l=$('body2').parentNode;l.firstChild.data='Втори модел';$('body2').insertAdjacentHTML('afterbegin','<option value="">Същият като първия</option>');$('body2').value='';$('body2').autocomplete='off'}
+hint('');$('body').addEventListener('change',()=>hint(''));$('body2').addEventListener('change',()=>hint('2'));let edited=false; // клиентът е променил текста на поръчката на ръка
 
 // Контакти: във футъра, под бутона за поръчка и като бутони след копиране
 const ig=CONTACT.instagram.trim().replace(/^@/,''),vb=CONTACT.viber.trim(),num=vb.replace(/\D/g,'').replace(/^00/,'').replace(/^0/,'359');
@@ -240,38 +271,57 @@ $('go').append(...LINKS.map(l=>link(l,l.btn,'btn')));
 const put=(id,s,max,size)=>{const t=$(id);t.textContent=s;t.setAttribute('font-size',size);const w=t.getComputedTextLength();if(w>max)t.setAttribute('font-size',size*max/w)};
 const kind=()=>document.querySelector('[name=k]:checked').value;
 let near=!('IntersectionObserver' in window); // чертежът се зарежда чак когато формата наближи
+const plate=(s,insta)=>{ // рисува плоча 1 (s='') или плоча 2 (s='2')
+ const key=$('body'+s).value,t=T[key],[y1,y2,y3,y6]=t.y,p=i=>$(i+s).value.trim()||t.d[i],at=(i,x,y)=>{$(i+s).setAttribute('x',x);$(i+s).setAttribute('y',y)},w=(i,x,max,size)=>put(i+s,x,max,size),bg=$('bg'+s);
+ if(near&&bg.dataset.f!==key){bg.dataset.f=key;bg.hidden=false;bg.src=key+'-base.jpg'}
+ $('plate'+s).style.aspectRatio=t.w+'/'+t.h;$('pv'+s).setAttribute('viewBox',`0 0 ${t.w} ${t.h}`);
+ at('t0',t.top[0],t.top[1]);at('t1',36,y1);at('t2',36,y2);at('t3',36,y3);at('t4',t.x4,y2);at('t5',t.x4,y3);at('t6',t.x6,y6);
+ w('t0',insta||'insta-твоето_име',t.top[2],28);w('t1','TECHNICAL SPECIFICATIONS - '+p('car'),765,26);w('t2',(t.lab||'Engine: ')+p('eng'),350,21);w('t3','Torque: '+p('tor'),350,21);w('t4','Max Power: '+p('pow'),800-t.x4,21);w('t5','Top Speed: '+p('spd'),800-t.x4,21);w('t6',p('big'),340,48)};let last='custom';
 const draw=()=>{
  const k=kind(),v=i=>$(i).value.trim(),c=k==='custom',n=Math.min(20,Math.max(1,parseInt($('qty').value)||1)),m=M.find(x=>x[0]===$('model').value);
+ // При смяна на вида или броя вторият модел се връща на първата възможност: същият като първия
+ if(k!==last||n!==2){last=k;$('model2').value=$('body2').value=''}
+ const two=n===2,m2=two&&!c&&M.find(x=>x[0]===$('model2').value&&x!==m),c2=two&&c&&!!$('body2').value;
+ $('w-model2').hidden=!two||c;$('w-insta2').hidden=!two||k==='ready';$('more').hidden=n<3;$('ph2').hidden=!m2;if(m2){$('ph2').src=m2[0]+'.jpg';$('ph2').alt='Плоча с чертеж на '+m2[1]}
+ $('w-custom2').hidden=!two||!c;[...$('w-custom2').children].slice(1).forEach(e=>e.hidden=!c2);$('plate2').hidden=!c2;
  $('w-custom').hidden=!c;$('w-model').hidden=c;$('w-insta').hidden=k==='ready';$('pvw').hidden=$('zoom').hidden=!c;$('ph').hidden=c;
- if(c){if(near)$('bg').setAttribute('href',v('body')+'-base.jpg');$('pv').setAttribute('viewBox',v('body')==='rav4'?'0 0 1248 832':'0 0 1219 800');
-  const s=v('body')==='rav4'?1:0;$('bg').setAttribute('width',s?1248:1219);$('bg').setAttribute('height',s?832:800);
-  [['t1',712,739],['t2',745,772],['t3',776,805],['t4',745,772],['t5',776,805],['t6',748,778]].forEach(([i,a,b])=>$(i).setAttribute('y',s?b:a));
-  $('t4').setAttribute('x',s?420:412);$('t5').setAttribute('x',s?420:412);$('t6').setAttribute('x',s?1030:1003);
-  put('t0',v('insta'),500,28);put('t1','TECHNICAL SPECIFICATIONS - '+v('car'),765,26);put('t2','Engine: '+v('eng'),350,21);put('t3','Torque: '+v('tor'),350,21);put('t4','Max Power: '+v('pow'),385,21);put('t5','Top Speed: '+v('spd'),385,21);put('t6',v('big'),340,48);
+ if(c){plate('',v('insta'));if(c2)plate('2',v('insta2')||v('insta'));
   $('cap').textContent='Чертежът и размерите тук са примерни. На твоята плоча ще са на твоята машина.'}
- else{$('ph').src=m[0]+'.jpg';$('ph').alt='Плоча с чертеж на '+m[1];$('cap').textContent=k==='name'?'Твоят надпис стои горе, над чертежа.':'Плочата идва с данните на модела, без Instagram името от снимката.'}
- const tot=k==='ready'?Math.floor(n/2)*PRICE.two+n%2*PRICE.ready:n*PRICE[k];$('tot').textContent=eur(tot);
+ else{$('ph').src=m[0]+'.jpg';$('ph').alt='Плоча с чертеж на '+m[1];$('cap').textContent=k==='name'?'Твоят надпис стои горе, над чертежа.':'Плочата идва с данните на модела.'}
+ const tot=Math.floor(n/2)*TWO[k]+n%2*PRICE[k];$('tot').textContent=eur(tot);
  const L=['Здравей! Искам да поръчам плоча.'];
- if(c)L.push('Вид: по поръчка','Машина: '+v('car'),'Голям надпис: '+v('big'),'Двигател: '+v('eng'),'Мощност: '+v('pow'),'Въртящ момент: '+v('tor'),'Макс. скорост: '+v('spd'));
- else L.push('Вид: '+(k==='name'?'готов модел с име':'готов модел'),'Модел: '+m[1]);
- if(k!=='ready')L.push('Надпис горе: '+v('insta'));
- L.push('Брой: '+n,'Общо: '+eur(tot)+' без доставка');$('msg').value=L.join('\n');$('st').textContent='';$('go').hidden=true};
-$('fm').addEventListener('input',draw);$('fm').addEventListener('change',draw);
+ const o=i=>v(i)||'да се уточни',spec=s=>['Машина: '+o('car'+s),'Голям надпис: '+o('big'+s),'Двигател: '+o('eng'+s),'Мощност: '+o('pow'+s),'Въртящ момент: '+o('tor'+s),'Макс. скорост: '+o('spd'+s)];
+ const i2=two&&k!=='ready'&&v('insta2');
+ L.push('Вид: '+(c?'по поръчка':k==='name'?'готов модел с име':'готов модел'));
+ if(c2)L.push('','Плоча 1',...spec(''),'Надпис горе: '+o('insta'),'','Плоча 2',...spec('2'),'Надпис горе: '+(i2||o('insta')),'');
+ else{L.push(...(c?spec(''):m2?['Модел 1: '+m[1],'Модел 2: '+m2[1]]:['Модел: '+m[1]]));
+  if(k!=='ready')L.push((i2?'Надпис 1: ':'Надпис горе: ')+o('insta'));if(i2)L.push('Надпис 2: '+i2)}
+ L.push('Брой: '+n,'Общо: '+eur(tot)+' без доставка');$('msg').value=L.join('\n');edited=false;$('st').textContent='';$('go').hidden=true};
+const upd=e=>{if(e.target.id!=='msg')return draw();if(e.type==='input'){edited=true;$('st').textContent='';$('go').hidden=true}};
+$('fm').addEventListener('input',upd);$('fm').addEventListener('change',upd);
 
-// Копиране: модерен начин, после резервен, накрая ръчно
+// Копиране: първо веднага при натискането (работи и в Google Sites), после и по модерния начин
 const copy=async()=>{
- const m=$('msg');
- try{await navigator.clipboard.writeText(m.value);return true}catch{}
- m.focus({preventScroll:true});m.select();m.setSelectionRange(0,m.value.length);
- try{return document.execCommand('copy')}catch{return false}};
-$('fm').addEventListener('submit',async e=>{e.preventDefault();draw();
+ const m=$('msg'),s=m.value;let ok=false;
+ const set=e=>{e.clipboardData.setData('text/plain',s);e.preventDefault();ok=true};
+ m.readOnly=true; // за да не излиза клавиатурата на телефона
+ m.focus({preventScroll:true});m.select();m.setSelectionRange(0,s.length);
+ document.addEventListener('copy',set);
+ try{if(!document.execCommand('copy'))ok=false}catch{ok=false}
+ document.removeEventListener('copy',set);
+ try{await navigator.clipboard.writeText(s);ok=true}catch{}
+ if(ok){m.blur();m.readOnly=false}else m.addEventListener('blur',()=>{m.readOnly=false},{once:true});
+ return ok};
+$('fm').addEventListener('submit',async e=>{e.preventDefault();if(!edited)draw();
+ const miss=!edited&&kind()==='custom'&&['car','car2'].find(i=>(i==='car'||!$('plate2').hidden)&&!$(i).value.trim());
+ if(miss){$('st').textContent='Напиши марка, модел и година '+(miss==='car'?'на машината си':'и за втората плоча')+', за да подготвим поръчката.';$(miss).focus();return}
  const ok=await copy(),where=LINKS.length?'Отвори чата с нас и постави текста там.':'Постави текста в съобщение до нас.';
  $('st').textContent=ok?'Копирано, но още не е изпратено. '+where:'Текстът е маркиран. Задръж върху него и избери „Копирай“ (на компютър: Ctrl+C). '+where;
  $('go').hidden=!LINKS.length});
 
 $('grid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.z){const m=M.find(x=>x[0]===b.dataset.z);$('di').src=m[0]+'.jpg';$('di').alt='Плоча с чертеж на '+m[1];$('dn').textContent=m[1];$('dlg').showModal();return}
- $('k-ready').checked=true;$('model').value=b.dataset.m;draw();
+ $('k-ready').checked=true;$('model').value=b.dataset.m;$('model2').value='';draw();
  (matchMedia('(max-width:680px)').matches?$('fm'):$('order')).scrollIntoView({block:'start'})});
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg')||e.target.closest('button'))$('dlg').close()});
 
@@ -285,12 +335,12 @@ $('fm').addEventListener('focusin',e=>{const t=e.target;if(!t.matches('input:not
  setTimeout(()=>{if(document.activeElement!==t)return;const r=t.getBoundingClientRect();if(r.top<100||r.bottom>innerHeight*.45)t.closest('.f').scrollIntoView({block:'start'})},350)});
 
 if(!near){
- const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){near=true;io.disconnect();if(kind()==='custom')$('bg').setAttribute('href',$('body').value+'-base.jpg')}},{rootMargin:'800px 0px'});io.observe($('order'));
+ const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){near=true;io.disconnect();if(!edited)draw()}},{rootMargin:'800px 0px'});io.observe($('order'));
  // Колата се изчертава веднъж, когато се появи на екрана
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const d=$('car-draw');d.classList.add('wait');
   const o=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){o.disconnect();d.classList.replace('wait','draw')}},{threshold:.35});o.observe(d)}}
 draw();
 // Преизчислява надписите след зареждане на шрифта, без да трие съобщението за копиране
-document.fonts?.ready.then(()=>{if(!$('st').textContent)draw()});
+document.fonts?.ready.then(()=>{if(!$('st').textContent&&!edited)draw()});
 }</script>
 </body></html>
