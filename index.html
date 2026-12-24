@@ -3,6 +3,7 @@
 <title>Blueprint плочи</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="3D принтирани релефни плочи с чертеж на твоята кола или мотор. Готови модели от 19,99 €, плоча по поръчка 27,99 €.">
+<meta name="theme-color" content="#111417">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="bg_BG">
 <meta property="og:title" content="Blueprint плочи">
@@ -17,118 +18,165 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@600;800&family=Sofia+Sans:wght@400;600;700&display=swap">
 <style>
-:root{color-scheme:light;--k:#101010;--k2:#1c1c1c;--w:#fff;--g:#5c5c5c;--r:#d3221b}
+/* ЦВЕТОВЕ: --acc е акцентът, --paper е светлият фон */
+:root{color-scheme:light;--bg:#111417;--bg2:#171b20;--ink:#eef1f4;--mute:#a9b3be;--line:#38414a;--acc:#ff6a33;--paper:#ecebe7;--dark:#15191e;--gray:#4a535d;--cond:'Sofia Sans Condensed','Arial Narrow',Arial,sans-serif;--sans:'Sofia Sans',Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:var(--w);color:var(--k);font:17px/1.5 'Sofia Sans',Arial,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:'Sofia Sans Condensed','Arial Narrow',Arial,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(36px,5.4vw,60px)}h2{font-size:clamp(32px,4.2vw,46px)}h3{font-size:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--cond);font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.6vw,66px)}h2{font-size:clamp(34px,4.4vw,50px)}h3{font-size:24px}
 p{margin:0;max-width:62ch}img{display:block;max-width:100%;height:auto}
-.band{padding:clamp(44px,6vw,84px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
-.dark{background:var(--k);color:var(--w)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:2px solid var(--r);border-radius:4px;background:var(--r);color:#fff;font:700 17px 'Sofia Sans',Arial,sans-serif;text-decoration:none;cursor:pointer;touch-action:manipulation}
-.btn:hover{background:#b01812;border-color:#b01812}.btn.line{background:none;border-color:currentColor;color:inherit}.btn.line:hover{background:#fff;color:var(--k)}
-:focus-visible{outline:3px solid #ff8a80;outline-offset:3px}
+[hidden]{display:none!important}
+.band{padding:clamp(48px,6.5vw,92px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.lead{color:var(--mute)}
+.net{background-color:var(--bg);background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+.paper{background:var(--paper);color:var(--dark)}.paper .lead{color:var(--gray)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;border:2px solid var(--acc);border-radius:4px;background:var(--acc);color:var(--dark);font:700 17px var(--sans);text-decoration:none;cursor:pointer;touch-action:manipulation}
+.btn:hover{background:#ff8557;border-color:#ff8557}.btn.line{background:none;border-color:currentColor;color:inherit}.btn.line:hover{background:var(--ink);border-color:var(--ink);color:var(--dark)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}.paper :focus-visible,#prices :focus-visible{outline-color:var(--dark)}
+.frame{background:var(--paper);padding:clamp(8px,1.1vw,14px);border-radius:3px;box-shadow:0 22px 54px rgba(0,0,0,.45)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
 
-<style>
-nav{position:sticky;top:0;z-index:5;background:var(--k);color:#fff;padding:0 max(5vw,16px)}
-nav .in{display:flex;align-items:center;gap:24px;min-height:60px}
-nav a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}nav a:hover{text-decoration:underline;text-underline-offset:5px}
-nav a:first-child{font:800 24px 'Sofia Sans Condensed','Arial Narrow',sans-serif;margin-right:auto}
-@media(max-width:620px){nav .in{gap:18px}}
-@media(max-width:460px){nav{padding:0 12px}nav .in{gap:0 4px;flex-wrap:wrap}nav a{font-size:15px;padding:0 4px}nav a:first-child{font-size:19px;padding-left:0}}
-.hero{padding:0;overflow:hidden}
-.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);max-width:none}
-.hero .t{padding:clamp(28px,5vw,80px) clamp(20px,4vw,64px) clamp(28px,5vw,80px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:22px}
-.hero .t p{font-size:19px;color:#dcdcdc}
+/* Меню */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);color:var(--ink);padding:0 max(5vw,16px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:26px;min-height:60px}
+nav a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}nav a:hover{text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:6px}
+nav a:first-child{font:800 24px var(--cond);margin-right:auto;gap:10px}nav svg{flex:none}
+/* Телефон: името е на първия ред и се скрива при превъртане, връзките остават горе */
+@media(max-width:680px){nav{top:-44px;padding:0 12px}nav svg{display:none}nav .in{flex-wrap:wrap;gap:0;justify-content:space-between}nav a{font-size:15px;padding:0 4px}nav a:first-child{flex:0 0 100%;font-size:21px}}
+
+/* Начало */
+.hero{padding-block:clamp(24px,4vw,56px)}
+.hero .g{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4.5vw,64px);align-items:center}
+.hero .t{display:flex;flex-direction:column;gap:22px}.hero .t p{font-size:19px;color:#ccd3da}
 .hero .b{display:flex;flex-wrap:wrap;gap:12px}
-.hero img{width:100%;height:auto;aspect-ratio:1080/1070}
-@media(min-width:681px){.hero{padding:clamp(20px,2.5vw,36px) max(5vw,16px)}.hero .in{max-width:1240px;align-items:center}.hero .t{padding:0 clamp(20px,4vw,64px) 0 0}}
-@media(max-width:680px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero img{order:-1}}
-</style>
-<nav><div class="in"><a href="#top">Blueprint плочи</a><a href="#models">Модели</a><a href="#prices">Цени</a><a href="#order">Поръчка</a></div></nav>
-<header class="hero dark" id="top"><div class="in">
-<div class="t"><h1>Чертежът на твоята кола или мотор, на релефна плоча</h1>
-<p>Четири изгледа, размери и технически данни. 3D принтирана в черно и бяло, с линии, които се усещат с пръст.</p>
-<div class="b"><a class="btn" href="#order">Направи своята</a><a class="btn line" href="#models">Виж моделите</a></div></div>
-<img src="hero.jpg" width="1080" height="1070" fetchpriority="high" alt="Плоча с чертеж на Sur-Ron Ultra Bee, снимана пред самия мотор">
-</div></header>
+.hero img{width:100%}
+/* Таблица като в долния край на чертеж */
+.tb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:clamp(24px,3.5vw,44px) 0 0;border:2px solid var(--ink)}
+.tb div{padding:12px 18px;border-left:1px solid rgba(238,241,244,.5)}.tb div:first-child{border-left:0}
+.tb dt{font-size:15px;color:var(--mute)}.tb dd{margin:0;font:800 clamp(21px,2.3vw,28px)/1.15 var(--cond);white-space:nowrap}
+@media(max-width:680px){.hero{padding-top:16px}.hero .g{grid-template-columns:minmax(0,1fr)}.hero .frame{order:-1}
+.tb{grid-template-columns:1fr 1fr}.tb div{padding:10px 14px}.tb div:nth-child(3){border-left:0}.tb div:nth-child(n+3){border-top:1px solid rgba(238,241,244,.5)}}
 
-<style>
+/* Модели */
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 40px;margin-bottom:32px}
-.top p{color:var(--g)}
-#grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:32px 20px}
-#grid article{grid-column:span 2}#grid article:nth-child(-n+4){grid-column:span 3}
-#grid img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#000}
-#grid .r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px}
-#grid small{display:block;font-size:15px;color:var(--g)}
-#grid button{flex:none;min-height:44px;padding:8px 16px;border:2px solid var(--k);border-radius:4px;background:none;color:var(--k);font:700 16px 'Sofia Sans',Arial,sans-serif;cursor:pointer;touch-action:manipulation}
-#grid button:hover{background:var(--k);color:#fff}
+#grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px}
+#grid article{grid-column:span 2;background:var(--dark);color:var(--ink);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}#grid article:nth-child(-n+4){grid-column:span 3}
+#grid .z{display:block;position:relative;width:100%;padding:0;border:0;background:#000;cursor:zoom-in}
+#grid .z:focus-visible{outline-color:var(--acc);outline-offset:-3px}
+#grid img{width:100%;aspect-ratio:4/3;object-fit:cover}
+#grid .z span{position:absolute;right:10px;bottom:10px;padding:6px 12px;border-radius:4px;background:rgba(17,20,23,.88);color:var(--ink);font:600 15px var(--sans)}
+#grid .r{display:flex;flex:1;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px 18px}
+#grid small{display:block;margin-top:3px;font-size:15px;color:var(--mute)}
+#grid .btn{flex:none;min-height:44px;padding:8px 16px;font-size:16px}
 @media(max-width:560px){#grid article,#grid article:nth-child(-n+4){grid-column:1/-1}}
 @media(min-width:561px) and (max-width:900px){#grid article:nth-child(n+5) .r{flex-direction:column;align-items:flex-start}}
-</style>
-<section class="band" id="models"><div class="in">
-<div class="top"><h2>Готови модели</h2><p>Всеки готов модел е 19,99 €. Две плочи са 35,99 €.</p></div>
-<div id="grid"></div></div></section>
+dialog{max-width:min(1040px,94vw);padding:12px;border:0;border-radius:4px;background:var(--paper);color:var(--dark)}dialog::backdrop{background:rgba(8,10,12,.9)}
+dialog img{max-height:76vh;width:auto;margin:auto}dialog div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px}dialog b{font:800 22px var(--cond)}
 
-<style>
-.spec{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+/* Какво е blueprint: чертежът се изчертава, когато стигнеш до него */
+.what{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(28px,5vw,72px);align-items:center}
+.what p{margin-top:16px}
+.sheet{margin:0;border:2px solid var(--ink);background:rgba(10,12,14,.6);padding:clamp(8px,1.6vw,20px) clamp(8px,1.6vw,20px) 0}
+.sheet svg{display:block;width:100%;height:auto}
+.sheet figcaption{margin:8px calc(-1*clamp(8px,1.6vw,20px)) 0;padding:10px 18px;border-top:2px solid var(--ink);font-weight:600;font-size:16px}
+.wait [pathLength]{stroke-dasharray:1;stroke-dashoffset:1}.wait .nums{opacity:0}
+.draw [pathLength]{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 2s ease forwards}.draw .d2 [pathLength]{animation-delay:.6s}.draw .d3 [pathLength]{animation-delay:1.4s}
+.draw .nums{opacity:0;animation:fi .5s 2.4s forwards}
+@keyframes dr{to{stroke-dashoffset:0}}@keyframes fi{to{opacity:1}}
+.spec{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:clamp(56px,7vw,100px)}
 .dim{display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:14px}
 .dim img{width:100%}
-.dim span{display:flex;align-items:center;gap:12px;font:600 20px 'Sofia Sans Condensed','Arial Narrow',sans-serif;white-space:nowrap}
-.dim span::before,.dim span::after{content:"";flex:1;height:12px;border-left:2px solid;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat}
-.dim span::after{border-left:0;border-right:2px solid}
+.dim span{display:flex;align-items:center;gap:12px;font:600 21px var(--cond);white-space:nowrap}
+.dim span::before,.dim span::after{content:"";flex:1;height:12px;border-left:2px solid var(--acc);background:linear-gradient(var(--acc),var(--acc)) center/100% 2px no-repeat}
+.dim span::after{border-left:0;border-right:2px solid var(--acc)}
 .dim .v{writing-mode:vertical-rl;justify-self:center}
-.dim .v::before,.dim .v::after{width:12px;height:auto;border:0;border-top:2px solid;background-size:2px 100%}
-.dim .v::after{border-top:0;border-bottom:2px solid}
-.spec dl{margin:26px 0 0}.spec dt{font-weight:700;font-size:19px}.spec dd{margin:2px 0 18px;color:#d0d0d0}
-@media(max-width:680px){.spec{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band dark"><div class="in spec">
+.dim .v::before,.dim .v::after{width:12px;height:auto;border:0;border-top:2px solid var(--acc);background-size:2px 100%}
+.dim .v::after{border-top:0;border-bottom:2px solid var(--acc)}
+.spec dl{margin:26px 0 0}.spec dt{font-weight:700;font-size:19px}.spec dd{margin:2px 0 18px;color:var(--mute)}
+@media(max-width:800px){.what,.spec{grid-template-columns:minmax(0,1fr)}}
+
+/* Поръчка */
+#order{color-scheme:dark;background:var(--bg2);border-top:1px solid var(--line)}
+#order .in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+#order .view{position:sticky;top:84px}
+#pv,#ph{width:100%;display:block;background:#000}#ph{aspect-ratio:4/3;object-fit:cover}#pv{height:auto}
+#pv text{fill:#ececec;font-family:'Sofia Sans','Arial',sans-serif;font-weight:700}
+#zoom{display:none;width:100%;margin-top:12px}
+#cap{margin-top:14px;font-size:15px;color:var(--mute)}
+#order .head{grid-column:1/-1}#order .head p{margin-top:10px}
+form{display:grid;gap:16px;scroll-margin-top:12px}fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-weight:700;margin-bottom:8px;padding:0}
+.opt3{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:4px;padding:10px 14px;min-height:48px;cursor:pointer}
+.opt3:has(:checked){border-color:var(--acc);background:rgba(255,106,51,.12)}.opt3 b{margin-left:auto;white-space:nowrap}
+input[type=radio]{accent-color:var(--acc);width:20px;height:20px;margin:0;flex:none}
+.f{display:grid;gap:5px;font-weight:600;font-size:15px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f input,.f select,.f textarea{width:100%;min-height:46px;padding:9px 12px;border:2px solid #66717c;border-radius:4px;background:#0f1215;color:var(--ink);font:16px var(--sans)}
+.sum{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);padding-top:14px;font-weight:700}
+.sum output{font:800 44px/1 var(--cond);color:var(--acc)}
+#msg{min-height:150px}#st{font-size:16px}
+#go{display:flex;flex-wrap:wrap;gap:12px}#go .btn{flex:1 1 180px}
+.contacts{display:flex;flex-wrap:wrap;gap:0 20px;font-size:15px;color:var(--mute)}
+.contacts a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-underline-offset:4px;overflow-wrap:anywhere}
+@media(max-width:680px){#order .in{grid-template-columns:minmax(0,1fr)}#order .view{position:static}
+#zoom{display:flex}#pvw.big{overflow-x:auto;overscroll-behavior-x:contain}#pvw.big #pv{width:860px;max-width:none}}
+@media(max-width:400px){.two{grid-template-columns:minmax(0,1fr)}}
+
+/* Цени и стъпки */
+#prices{background:var(--acc);color:var(--dark)}
+#prices ul{list-style:none;margin:32px 0 0;padding:0;border-top:2px solid var(--dark)}
+#prices li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:6px 28px;align-items:center;padding:20px 0;border-bottom:2px solid var(--dark)}
+#prices b{font:800 clamp(32px,4.4vw,50px)/1 var(--cond);white-space:nowrap}
+@media(max-width:680px){#prices li{grid-template-columns:minmax(0,1fr) auto}#prices li p{grid-column:1/-1;grid-row:2}}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:36px 0 0;padding:0;list-style:none;counter-reset:s}
+.how li{border-top:2px solid var(--dark);padding-top:16px;counter-increment:s}.how li::before{content:counter(s);display:block;margin-bottom:12px;font:800 56px/1 var(--cond);color:#c43d0c}
+.how p{margin-top:8px;color:var(--gray)}
+@media(max-width:680px){.how{grid-template-columns:minmax(0,1fr)}}
+footer p{font-size:15px;color:var(--mute);margin-top:12px}footer .contacts{margin-top:8px}footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px 48px;align-items:center}
+</style></head><body>
+
+<nav><div class="in"><a href="#top"><svg width="32" height="22" viewBox="0 0 30 22" fill="none" stroke="#ff6a33" stroke-width="2" aria-hidden="true"><path d="M2 15h3l3-6 7-2 7 1 5 5v2H2z"/><circle cx="8" cy="16" r="3" fill="#111417"/><circle cx="22" cy="16" r="3" fill="#111417"/></svg>Blueprint плочи</a><a href="#models">Модели</a><a href="#what">Какво е blueprint</a><a href="#prices">Цени</a><a href="#order">Поръчка</a></div></nav>
+
+<header class="band hero net" id="top"><div class="in">
+<div class="g"><div class="t"><h1>Чертежът на твоята кола или мотор, на релефна плоча</h1>
+<p>Четири изгледа, размери и технически данни. 3D принтирана в черно и бяло, с линии, които се усещат с пръст.</p>
+<div class="b"><a class="btn" href="#order">Направи своята</a><a class="btn line" href="#models">Виж моделите</a></div></div>
+<div class="frame"><img src="hero.jpg" width="1080" height="1070" fetchpriority="high" alt="Плоча с чертеж на Sur-Ron Ultra Bee, снимана пред самия мотор"></div></div>
+<dl class="tb"><div><dt>Плоча</dt><dd>250 × 166 мм</dd></div><div><dt>Изгледи</dt><dd>4</dd></div><div><dt>Релеф</dt><dd>0,8 мм</dd></div><div><dt>Основа</dt><dd>1,6 мм PLA</dd></div></dl>
+</div></header>
+
+<section class="band paper" id="models"><div class="in">
+<div class="top"><h2>Готови модели</h2><p class="lead">Всеки готов модел е 19,99 €. Две плочи са 35,99 €.</p></div>
+<div id="grid"></div></div></section>
+<dialog id="dlg" aria-label="Плоча отблизо"><img id="di" alt=""><div><b id="dn"></b><button class="btn" type="button">Затвори</button></div></dialog>
+
+<section class="band net" id="what"><div class="in">
+<div class="what"><div><h2>Какво е blueprint?</h2>
+<p class="lead">Технически чертеж, по който инженерите проектират коли, мотори и машини. Името идва от стар начин за копиране на чертежи от 1842 г., при който белите линии излизали върху син фон.</p>
+<p class="lead">Ние пазим езика на чертежа, но в бяло върху черно и като 3D релеф.</p></div>
+<figure class="sheet"><svg id="car-draw" viewBox="0 0 1000 450" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Чертеж на хечбек отстрани с размери">
+<g stroke-width="3"><path pathLength="1" d="M60 300V262Q60 238 82 232L150 222Q260 200 330 192L420 118Q440 104 470 102L700 100Q745 100 770 112L860 180Q900 190 915 215L930 250V300H835A70 70 0 0 0 695 300H285A70 70 0 0 0 145 300Z"/><circle pathLength="1" cx="215" cy="290" r="54"/><circle pathLength="1" cx="765" cy="290" r="54"/></g>
+<g stroke-width="2" class="d2"><path pathLength="1" d="M345 190L425 124Q440 114 465 114L560 113V190Z"/><path pathLength="1" d="M575 190V113L700 112Q735 113 752 124L800 178Q790 190 770 190Z"/><path pathLength="1" d="M300 202L845 196M560 190L558 296M332 196L338 292M790 192L776 262"/><path pathLength="1" d="M70 240Q100 228 140 226L135 246Q100 250 72 252M905 200L926 242L912 244L894 206M400 180L380 170L370 186L392 192M466 214H500M676 212H710M60 282H130M860 282H930"/><circle pathLength="1" cx="215" cy="290" r="36"/><circle pathLength="1" cx="765" cy="290" r="36"/><path pathLength="1" d="M215 254V272M249 279L232 284M236 319L226 304M194 319L204 304M181 279L198 284M765 254V272M799 279L782 284M786 319L776 304M744 319L754 304M731 279L748 284"/></g>
+<g stroke-width="2" class="d3" stroke="#ff6a33"><path pathLength="1" d="M60 362V412M215 352V392M765 352V392M930 362V412M28 100H52M28 344H52M40 100V344"/><path pathLength="1" d="M60 380H215M215 380H765M765 380H930M60 404H930"/></g>
+<g class="nums" fill="#fff" stroke="none" font-family="'Sofia Sans Condensed','Arial Narrow',sans-serif" font-weight="800" font-size="27" text-anchor="middle"><text x="137" y="372">880</text><text x="490" y="372">2578</text><text x="848" y="372">746</text><text x="495" y="434" font-size="29">4204</text><text x="24" y="222" transform="rotate(-90 24 222)">1485</text></g>
+</svg><figcaption>Хечбек, страничен изглед, размери в милиметри</figcaption></figure></div>
+
+<div class="spec">
 <div class="dim"><img src="derbi.jpg" width="810" height="607" loading="lazy" alt="Плоча с чертеж на Derbi Senda 50, снимана отблизо"><span class="v">166 мм</span><span>250 мм</span></div>
 <div><h2>Твърда плоча, не хартия</h2><dl>
 <dt>Релефни линии</dt><dd>Белият чертеж стои 0,8 мм над черната основа.</dd>
 <dt>Плътна основа</dt><dd>1,6 мм PLA. Не се мачка и не ѝ трябва рамка.</dd>
 <dt>Истински данни</dt><dd>Габарити в милиметри, двигател, мощност и максимална скорост.</dd></dl></div>
-</div></section>
+</div></div></section>
 
-<style>
-#order .in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
-#order .view{position:sticky;top:84px}
-#pv,#ph{width:100%;display:block;background:#000}#ph{aspect-ratio:4/3;object-fit:cover}
-#pv{height:auto}
-#pv text{fill:#ececec;font-family:'Sofia Sans','Arial',sans-serif;font-weight:700}
-#zoom{display:none;width:100%;margin-top:10px}
-#cap{margin-top:12px;font-size:15px;color:var(--g)}
-#order .head{grid-column:1/-1}#order .head p{margin-top:10px;color:var(--g)}
-form{display:grid;gap:16px;scroll-margin-top:12px}fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-weight:700;margin-bottom:8px;padding:0}
-.opt3{display:flex;align-items:center;gap:12px;border:2px solid #c9c9c9;border-radius:4px;padding:10px 14px;min-height:48px;cursor:pointer}
-.opt3:has(:checked){border-color:var(--k);background:var(--k);color:#fff}.opt3 b{margin-left:auto;white-space:nowrap}
-input[type=radio]{accent-color:var(--r);width:20px;height:20px;margin:0;flex:none}
-.f{display:grid;gap:5px;font-weight:600;font-size:15px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.f input,.f select,.f textarea{width:100%;min-height:46px;padding:9px 12px;border:2px solid #8b8b8b;border-radius:4px;background:#fff;color:var(--k);font:16px 'Sofia Sans',Arial,sans-serif}
-[hidden]{display:none!important}
-.sum{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--k);padding-top:14px;font-weight:700}
-.sum output{font:800 40px/1 'Sofia Sans Condensed','Arial Narrow',sans-serif}
-#msg{min-height:150px}#st{font-size:15px;color:var(--g)}
-#go{display:flex;flex-wrap:wrap;gap:12px}#go .btn{flex:1 1 180px}
-.contacts{display:flex;flex-wrap:wrap;gap:0 20px;font-size:15px}
-.contacts a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:4px;overflow-wrap:anywhere}
-@media(max-width:680px){#order .in{grid-template-columns:minmax(0,1fr)}#order .view{position:static}
-#zoom{display:flex}#pvw.big{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}#pvw.big #pv{width:860px;max-width:none}}
-@media(max-width:400px){.two{grid-template-columns:minmax(0,1fr)}}
-</style>
 <section class="band" id="order"><div class="in">
-<div class="head"><h2>Направи своята плоча</h2><p>Попълни данните и виж как ще изглежда надписът.</p></div>
+<div class="head"><h2>Направи своята плоча</h2><p class="lead">Попълни данните и виж как ще изглежда надписът.</p></div>
 <div class="view">
-<div id="pvw">
+<div class="frame"><div id="pvw">
 <svg id="pv" viewBox="0 0 1219 800" role="img" aria-label="Преглед на плочата с твоите данни"><image id="bg" width="1219" height="800"/>
 <text id="t0" x="560" y="72" font-size="28" text-anchor="middle"></text><text id="t1" x="36" y="712" font-size="26"></text><text id="t2" x="36" y="745" font-size="21"></text><text id="t3" x="36" y="776" font-size="21"></text><text id="t4" x="412" y="745" font-size="21"></text><text id="t5" x="412" y="776" font-size="21"></text><text id="t6" x="1003" y="748" font-size="48" text-anchor="middle"></text></svg>
 </div>
+<img id="ph" width="1000" height="750" hidden alt=""></div>
 <button class="btn line" id="zoom" type="button">Увеличи прегледа</button>
-<img id="ph" width="1000" height="750" hidden alt="">
 <p id="cap"></p></div>
 <form id="fm">
 <fieldset><legend>Какво поръчваш</legend>
@@ -152,29 +200,18 @@ input[type=radio]{accent-color:var(--r);width:20px;height:20px;margin:0;flex:non
 <div class="contacts" data-contacts></div>
 </form></div></section>
 
-<style>
-#prices{background:var(--r);color:#fff}
-#prices ul{list-style:none;margin:32px 0 0;padding:0;border-top:2px solid #fff}
-#prices li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:6px 28px;align-items:center;padding:20px 0;border-bottom:2px solid #fff}
-#prices b{font:800 clamp(32px,4.4vw,48px)/1 'Sofia Sans Condensed','Arial Narrow',sans-serif;white-space:nowrap}
-@media(max-width:680px){#prices li{grid-template-columns:minmax(0,1fr) auto}#prices li p{grid-column:1/-1;grid-row:2}}
-.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:32px 0 0;padding:0;list-style:none}
-.how li{border-top:2px solid var(--k);padding-top:16px}.how p{margin-top:8px;color:#444}
-@media(max-width:680px){.how{grid-template-columns:minmax(0,1fr)}}
-footer p{font-size:15px;color:#cfcfcf;margin-top:12px}footer .contacts{margin-top:8px}footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px 48px;align-items:center}
-</style>
 <section class="band" id="prices"><div class="in"><h2>Цени</h2><ul>
 <li><h3>Готов модел</h3><p>Един от седемте чертежа горе, без Instagram име.</p><b>19,99 €</b></li>
 <li><h3>Два готови модела</h3><p>Еднакви или различни, по твой избор.</p><b>35,99 €</b></li>
 <li><h3>Готов модел с име</h3><p>Добавяме Instagram име или друг надпис.</p><b>22,99 €</b></li>
 <li><h3>По поръчка</h3><p>Нов чертеж на твоята кола или мотор, с твоите данни и име.</p><b>27,99 €</b></li></ul></div></section>
 
-<section class="band"><div class="in"><h2>От поръчката до плочата</h2><ol class="how">
+<section class="band paper"><div class="in"><h2>От поръчката до плочата</h2><ol class="how">
 <li><h3>Пращаш данните</h3><p>Копираш поръчката от формата и ни я изпращаш. Доставката и плащането уточняваме там.</p></li>
 <li><h3>Одобряваш чертежа</h3><p>При плоча по поръчка виждаш визуализация, преди да пуснем печата.</p></li>
 <li><h3>Принтираме</h3><p>Печатаме плочата в черно и бяло и я опаковаме.</p></li></ol></div></section>
 
-<footer class="band dark"><div class="in"><div><h2>Blueprint плочи</h2><div class="contacts" data-contacts></div><p>Марките и логата принадлежат на своите собственици. Плочите не са официален продукт на производителите.</p></div><a class="btn" href="#order">Поръчай плоча</a></div></footer>
+<footer class="band net"><div class="in"><div><h2>Blueprint плочи</h2><div class="contacts" data-contacts></div><p>Марките и логата принадлежат на своите собственици. Плочите не са официален продукт на производителите.</p></div><a class="btn" href="#order">Поръчай плоча</a></div></footer>
 
 <script>{
 // КОНТАКТИ: попълни между кавичките. Празно поле не се показва.
@@ -188,7 +225,7 @@ const PRICE={ready:1999,two:3599,name:2299,custom:2799};
 const M=[['signum','Opel Signum','1.9 CDTI, 2007',1000,750],['golf','VW Golf Mk5','1.6 MPI',900,675],['ultrabee','Sur-Ron Ultra Bee','HP, 2026',740,555],['derbi','Derbi Senda 50','49,9 cc',810,607],['baleno','Suzuki Baleno','1.6, 1999',700,525],['superb','Škoda Superb','2.0 TDI, 2026, дигитален чертеж',1000,750],['rav4','Toyota RAV4','Plug-In Hybrid, 2024, дигитален чертеж',1000,750]];
 
 const $=i=>document.getElementById(i),eur=c=>(c/100).toFixed(2).replace('.',',')+' €';
-$('grid').innerHTML=M.map(([f,n,d,w,h])=>`<article><img src="${f}.jpg" width="${w}" height="${h}" alt="Плоча с чертеж на ${n}" loading="lazy"><div class="r"><div><h3>${n}</h3><small>${d}</small></div><button type="button" data-m="${f}" aria-label="Поръчай ${n}">Поръчай</button></div></article>`).join('');
+$('grid').innerHTML=M.map(([f,n,d,w,h])=>`<article><button class="z" type="button" data-z="${f}" aria-label="Увеличи снимката на ${n}"><img src="${f}.jpg" width="${w}" height="${h}" alt="Плоча с чертеж на ${n}" loading="lazy"><span>Увеличи</span></button><div class="r"><div><h3>${n}</h3><small>${d}</small></div><button class="btn" type="button" data-m="${f}" aria-label="Поръчай ${n}">Поръчай</button></div></article>`).join('');
 $('model').innerHTML=M.map(([f,n])=>`<option value="${f}">${n}</option>`).join('');
 
 // Контакти: във футъра, под бутона за поръчка и като бутони след копиране
@@ -232,8 +269,11 @@ $('fm').addEventListener('submit',async e=>{e.preventDefault();draw();
  $('st').textContent=ok?'Копирано, но още не е изпратено. '+where:'Текстът е маркиран. Задръж върху него и избери „Копирай“ (на компютър: Ctrl+C). '+where;
  $('go').hidden=!LINKS.length});
 
-$('grid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('k-ready').checked=true;$('model').value=b.dataset.m;draw();
+$('grid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.z){const m=M.find(x=>x[0]===b.dataset.z);$('di').src=m[0]+'.jpg';$('di').alt='Плоча с чертеж на '+m[1];$('dn').textContent=m[1];$('dlg').showModal();return}
+ $('k-ready').checked=true;$('model').value=b.dataset.m;draw();
  (matchMedia('(max-width:680px)').matches?$('fm'):$('order')).scrollIntoView({block:'start'})});
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg')||e.target.closest('button'))$('dlg').close()});
 
 // Менюто и бутоните към секции превъртат с код, защото в Google Sites връзките с # може да не работят
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href').slice(1));if(!t)return;e.preventDefault();t.scrollIntoView({block:'start'})}));
@@ -244,7 +284,11 @@ $('zoom').addEventListener('click',()=>{const on=$('pvw').classList.toggle('big'
 $('fm').addEventListener('focusin',e=>{const t=e.target;if(!t.matches('input:not([type=radio])')||!matchMedia('(pointer:coarse)').matches)return;
  setTimeout(()=>{if(document.activeElement!==t)return;const r=t.getBoundingClientRect();if(r.top<100||r.bottom>innerHeight*.45)t.closest('.f').scrollIntoView({block:'start'})},350)});
 
-if(!near){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){near=true;io.disconnect();if(kind()==='custom')$('bg').setAttribute('href',$('body').value+'-base.jpg')}},{rootMargin:'800px 0px'});io.observe($('order'))}
+if(!near){
+ const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){near=true;io.disconnect();if(kind()==='custom')$('bg').setAttribute('href',$('body').value+'-base.jpg')}},{rootMargin:'800px 0px'});io.observe($('order'));
+ // Колата се изчертава веднъж, когато се появи на екрана
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const d=$('car-draw');d.classList.add('wait');
+  const o=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){o.disconnect();d.classList.replace('wait','draw')}},{threshold:.35});o.observe(d)}}
 draw();
 // Преизчислява надписите след зареждане на шрифта, без да трие съобщението за копиране
 document.fonts?.ready.then(()=>{if(!$('st').textContent)draw()});
