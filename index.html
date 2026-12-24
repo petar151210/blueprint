@@ -132,6 +132,10 @@ input[type=radio]{accent-color:var(--acc);width:20px;height:20px;margin:0;flex:n
 .f ::placeholder{color:#8f9aa5;opacity:1}
 .sum{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);padding-top:14px;font-weight:700}
 .sum output{font:800 44px/1 var(--cond);color:var(--acc)}
+#w-photo{display:grid;gap:10px}#w-photo p{font-size:15px;color:var(--mute)}#w-photo b{font-size:15px}
+.add{position:relative;justify-self:start}.add input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.add:focus-within{outline:3px solid var(--acc);outline-offset:3px}
+#thumbs{display:flex;flex-wrap:wrap;gap:10px}#thumbs div{position:relative}#thumbs img{width:96px;height:96px;object-fit:cover;border-radius:4px}
+#thumbs button{position:absolute;right:0;top:0;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer}#thumbs button::before{content:"×";position:absolute;right:4px;top:4px;width:28px;height:28px;border-radius:50%;background:rgba(17,20,23,.9);color:#fff;font:700 20px/27px var(--sans)}
 .term{font-size:15px;color:var(--mute)}.term b{color:var(--ink)}
 #msg{min-height:150px}#st{font-size:16px}
 #go{display:flex;flex-wrap:wrap;gap:12px}#go .btn{flex:1 1 180px}
@@ -231,6 +235,9 @@ footer p{font-size:15px;color:var(--mute);margin-top:12px}footer .contacts{margi
 <label class="f" id="w-model2" hidden>Втори модел<select id="model2" autocomplete="off"></select></label>
 <label class="f" id="w-insta2" hidden>Надпис на втората плоча<input id="insta2" maxlength="32" placeholder="същият като на първата"></label>
 <p id="more" hidden>Ако искаш различни модели, напиши ги в текста на поръчката.</p>
+<div id="w-photo" hidden><b>Снимки на машината (по желание)</b>
+<div id="up" hidden><label class="btn line add">Добави снимки<input type="file" id="files" accept="image/*" multiple></label></div>
+<div id="thumbs"></div><p id="pt" role="status"></p></div>
 <div class="sum"><span>Общо без доставка</span><output id="tot"></output></div>
 <p class="term"><b>Готова за 5 до 10 дни</b>, след като потвърдим поръчката. Доставката е с Еконт и се плаща отделно. Точната цена ти казваме при потвърждението.</p>
 <label class="f">Текст на поръчката (можеш да го допълниш)<textarea id="msg"></textarea></label>
@@ -265,10 +272,10 @@ footer p{font-size:15px;color:var(--mute);margin-top:12px}footer .contacts{margi
 
 <script>{
 // АДРЕС НА ТАБЛИЦАТА: постави адреса от Google, който завършва на /exec. Докато е празен, поръчката само се копира.
-const ORDER_URL='';
+const ORDER_URL='https://script.google.com/macros/s/AKfycbwGit71fHV72dcllWn_kJHtCfsrIvTDXRHyKgHz9bV3k_ruM0nZK6PPQ3k313cIVDOi/exec';
 // КОНТАКТИ: попълни между кавичките. Празно поле не се показва.
 const CONTACT={
- email:'14710.dimi09@gmail.com', // вижда се в сайта; докато няма таблица, поръчките идват тук
+ email:'blueprintplochi@gmail.com', // вижда се в сайта; докато няма таблица, поръчките идват тук
  instagram:'', // само името, без @
  viber:''      // телефон, напр. 0888123456 или +359888123456
 };
@@ -336,6 +343,7 @@ const draw=()=>{
  const two=n===2,m2=two&&!c&&M.find(x=>x[0]===$('model2').value&&x!==m),c2=two&&c&&!!$('body2').value;
  $('w-model2').hidden=!two||c;$('w-insta2').hidden=!two||!on;$('more').hidden=n<3;const n1=on?v('insta')||ex:'',n2=on?v('insta2')||n1:'',p2=m2||(two&&on&&v('insta2')&&m);$('pic2').hidden=!p2;if(p2)pic('2',p2,n2);
  $('w-custom2').hidden=!two||!c;[...$('w-custom2').children].slice(1).forEach(e=>e.hidden=!c2);$('plate2').hidden=!c2;
+ $('w-photo').hidden=!c||!(ORDER_URL||byMail);
  $('w-custom').hidden=!c;$('w-model').hidden=c;$('w-insta').hidden=!on;$('pvw').hidden=$('zoom').hidden=!c;$('pic').hidden=c;
  if(c){plate('',n1);if(c2)plate('2',n2);
   $('cap').textContent='Чертежът и размерите тук са примерни. На твоята плоча ще са на твоята машина.'}
@@ -349,7 +357,20 @@ const draw=()=>{
  else{L.push(...(c?spec(''):m2?['Модел 1: '+m[1],'Модел 2: '+m2[1]]:['Модел: '+m[1]]));
   if(k!=='ready')L.push((i2?'Надпис 1: ':'Надпис горе: ')+i1);if(i2)L.push('Надпис 2: '+i2)}
  L.push('Брой: '+n,'Общо: '+eur(tot)+' без доставка');$('msg').value=L.join('\n');edited=false;$('st').textContent='';$('go').hidden=true};
-const upd=e=>{e.target.closest('.f')?.querySelector('.err')?.remove();e.target.removeAttribute('aria-invalid');if(e.target.closest('#ship')){$('st').textContent='';$('go').hidden=true;return}if(e.target.id==='on'){const x=e.target.checked;if(kind()==='custom')customOn=x;else{last=x?'name':'ready';$('k-'+last).checked=true}}if(e.target.id!=='msg')return draw();if(e.type==='input'){edited=true;$('st').textContent='';$('go').hidden=true}};
+// СНИМКИ от клиента: смаляват се в браузъра до 1600 px и тръгват заедно с поръчката. Работи само със свързана таблица.
+const MAX=4,photos=[],PT='До '+MAX+' снимки: отпред, отстрани, отзад и отгоре. Ползваме ги само за твоя чертеж.';
+$('pt').textContent=ORDER_URL?PT:'Прикачи ги в писмото, преди да го изпратиш. Най-полезни са отпред, отстрани, отзад и отгоре.';$('up').hidden=!ORDER_URL;
+const small=async f=>{const u=URL.createObjectURL(f);
+ try{const i=new Image();i.src=u;await i.decode();const k=Math.min(1,1600/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round(i.naturalWidth*k));c.height=Math.max(1,Math.round(i.naturalHeight*k));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.82)}
+ finally{URL.revokeObjectURL(u)}};
+const thumbs=()=>{$('thumbs').replaceChildren(...photos.map((p,n)=>{const d=document.createElement('div'),i=new Image(),b=document.createElement('button');i.src=p;i.alt='Снимка '+(n+1);b.type='button';b.setAttribute('aria-label','Махни снимка '+(n+1));
+  b.onclick=()=>{photos.splice(n,1);thumbs();$('pt').textContent=PT;$('files').focus({preventScroll:true})};d.append(i,b);return d}));$('up').hidden=!ORDER_URL||photos.length>=MAX};
+let loading=0;
+$('files').addEventListener('change',async()=>{const list=[...$('files').files],bad=[];$('files').value='';loading++;$('pt').textContent='Подготвяме снимките…';let extra=false;
+ for(const f of list){if(photos.length>=MAX){extra=true;break}try{const p=await small(f);if(photos.length<MAX)photos.push(p);else extra=true}catch{bad.push(f.name)}}
+ loading--;thumbs();$('pt').textContent=bad.length?'Не успяхме да отворим '+bad.join(', ')+'. Пробвай с JPG или PNG.':extra?'Може до '+MAX+' снимки. Останалите не са добавени.':PT});
+const upd=e=>{if(e.target.id==='files')return;e.target.closest('.f')?.querySelector('.err')?.remove();e.target.removeAttribute('aria-invalid');if(e.target.closest('#ship')){$('st').textContent='';$('go').hidden=true;return}if(e.target.id==='on'){const x=e.target.checked;if(kind()==='custom')customOn=x;else{last=x?'name':'ready';$('k-'+last).checked=true}}if(e.target.id!=='msg')return draw();if(e.type==='input'){edited=true;$('st').textContent='';$('go').hidden=true}};
 $('fm').addEventListener('input',upd);$('fm').addEventListener('change',upd);
 
 // Копиране: първо веднага при натискането (работи и в Google Sites), после и по модерния начин
@@ -389,13 +410,14 @@ const letter=async()=>{
  $('st').textContent='Поръчката още не е изпратена. '+(phone?'Натисни „Изпрати“ в писмото, което се отвори.':'Отвори готовото писмо от бутоните долу и натисни „Изпрати“ в пощата си.')+' Ако писмото не се отвори, '+(ok?'постави копирания текст в имейл':'напиши')+' до '+mail+'.'};
 const send=async()=>{
  if(!ready())return;
- const k=kind(),n=Number($('qty').value),pay=document.querySelector('[name=p]:checked').value,data={kind:k,qty:n,total:Math.floor(n/2)*TWO[k]+n%2*PRICE[k],details:v('msg'),name:v('name'),phone:v('phone'),city:v('city'),office:v('office'),payment:pay},key=JSON.stringify(data);
+ if(loading){$('st').textContent='Изчакай снимките да се заредят и натисни пак.';return}
+ const k=kind(),n=Number($('qty').value),pay=document.querySelector('[name=p]:checked').value,data={kind:k,qty:n,total:Math.floor(n/2)*TWO[k]+n%2*PRICE[k],details:v('msg'),name:v('name'),phone:v('phone'),city:v('city'),office:v('office'),payment:pay,photos:k==='custom'?photos.map(p=>p.split(',')[1]):[]},key=JSON.stringify(data);
  if(key!==sent){sent=key;sid=Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join('')}
- const ac=new AbortController(),t=setTimeout(()=>ac.abort(),30000);
+ const ac=new AbortController(),t=setTimeout(()=>ac.abort(),data.photos.length?120000:30000);
  busy=true;$('send').disabled=true;$('send').textContent='Изпращаме…';$('st').textContent='';
  try{const r=await fetch(ORDER_URL,{method:'POST',body:JSON.stringify({...data,id:sid}),signal:ac.signal}),j=await r.json();
   if(!j.ok)throw 0;
-  sent='';$('num').textContent='№ '+j.number;$('next').textContent='Ще ти се обадим на '+data.phone+', за да потвърдим поръчката'+(pay==='bank'?' и да ти дадем данните за превода.':'.');
+  sent='';photos.length=0;thumbs();$('num').textContent='№ '+j.number;$('next').textContent='Ще ти се обадим на '+data.phone+', за да потвърдим поръчката'+(pay==='bank'?' и да ти дадем данните за превода.':'.');
   $('fm').hidden=true;$('done').hidden=false;$('done').focus({preventScroll:true});$('done').scrollIntoView({block:'center'})
  }catch{$('st').textContent='Не получихме потвърждение. Провери интернета и натисни „Изпрати поръчката“ пак. Данните ти са запазени и няма да се запише два пъти.'}
  finally{clearTimeout(t);busy=false;$('send').disabled=false;$('send').textContent='Изпрати поръчката'}};
@@ -427,7 +449,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
 $('zoom').addEventListener('click',()=>{const on=$('pvw').classList.toggle('big');$('zoom').textContent=on?'Намали прегледа':'Увеличи прегледа'});
 
 // На телефон полето се качва под менюто, за да не го закрива клавиатурата
-$('fm').addEventListener('focusin',e=>{const t=e.target;if(!t.matches('input:not([type=radio])')||!matchMedia('(pointer:coarse)').matches)return;
+$('fm').addEventListener('focusin',e=>{const t=e.target;if(!t.matches('input:not([type=radio],[type=file],[type=checkbox])')||!matchMedia('(pointer:coarse)').matches)return;
  setTimeout(()=>{if(document.activeElement!==t)return;const r=t.getBoundingClientRect();if(r.top<100||r.bottom>innerHeight*.45)t.closest('.f').scrollIntoView({block:'start'})},350)});
 
 if(!near){
