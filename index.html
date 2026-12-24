@@ -79,6 +79,14 @@ nav a:first-child{font:800 24px var(--cond);margin-right:auto;gap:10px}nav svg{f
 dialog{max-width:min(1040px,94vw);padding:12px;border:0;border-radius:4px;background:var(--paper);color:var(--dark)}dialog::backdrop{background:rgba(8,10,12,.9)}
 dialog img{max-height:76vh;width:auto;margin:auto}dialog div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px}dialog b{font:800 22px var(--cond)}
 
+/* Истински снимки: една широка и две високи с еднаква височина */
+#real{background:var(--bg2)}
+#shots{display:grid;grid-template-columns:4fr 2.25fr 2.25fr;gap:16px}
+#shots figure{margin:0}#shots button{display:block;width:100%;padding:0;border:0;background:#000;border-radius:4px;overflow:hidden;cursor:zoom-in}
+#shots img{width:100%;aspect-ratio:3/4;object-fit:cover}#shots figure:first-child img{aspect-ratio:4/3}
+#shots figcaption{margin-top:10px;font-weight:600}
+@media(max-width:680px){#shots{grid-template-columns:1fr 1fr;gap:20px 12px}#shots figure:first-child{grid-column:1/-1}}
+
 /* Какво е blueprint: чертежът се изчертава, когато стигнеш до него */
 .what{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(28px,5vw,72px);align-items:center}
 .what p{margin-top:16px}
@@ -105,9 +113,9 @@ dialog img{max-height:76vh;width:auto;margin:auto}dialog div{display:flex;justif
 #order{color-scheme:dark;background:var(--bg2);border-top:1px solid var(--line)}
 #order .in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
 #order .view{position:sticky;top:84px}
-#ph,#ph2{width:100%;background:#000;aspect-ratio:4/3;object-fit:cover}#ph2{margin-top:10px}#more{font-size:15px;color:var(--mute)}
+#ph,#ph2{width:100%;background:#000;aspect-ratio:4/3;object-fit:cover}.pic{position:relative}.pic+.pic{margin-top:10px}.pic svg{position:absolute;inset:0;width:100%;height:100%}#more{font-size:15px;color:var(--mute)}
 .plate{position:relative;background:#000;aspect-ratio:1219/800}.plate+.plate{margin-top:10px}.plate>img,.plate>svg{position:absolute;inset:0;display:block;width:100%;height:100%}
-.plate text{fill:#ececec;font-family:'Sofia Sans','Arial',sans-serif;font-weight:700}
+.plate text,.pic text{fill:#ececec;font-family:'Sofia Sans','Arial',sans-serif;font-weight:700}
 #zoom{display:none;width:100%;margin-top:12px}
 #cap{margin-top:14px;font-size:15px;color:var(--mute)}
 #order .head{grid-column:1/-1}#order .head p{margin-top:10px}
@@ -115,13 +123,24 @@ form{display:grid;gap:16px;scroll-margin-top:12px}fieldset{border:0;padding:0;ma
 .opt3{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:4px;padding:10px 14px;min-height:48px;cursor:pointer}
 .opt3:has(:checked){border-color:var(--acc);background:rgba(255,106,51,.12)}.opt3 b{margin-left:auto;white-space:nowrap}
 input[type=radio]{accent-color:var(--acc);width:20px;height:20px;margin:0;flex:none}
+.sw{display:flex;align-items:center;gap:14px;min-height:48px;font-weight:700;cursor:pointer}.sw small{display:block;font-weight:400;font-size:15px;color:var(--mute)}
+.sw input{appearance:none;flex:none;order:1;margin:0 0 0 auto;width:52px;height:30px;border:2px solid #66717c;border-radius:15px;background:#0f1215;cursor:pointer;transition:background .15s}
+.sw input::before{content:"";display:block;width:20px;height:20px;margin:3px;border-radius:50%;background:var(--mute);transition:transform .15s}
+.sw input:checked{background:var(--acc);border-color:var(--acc)}.sw input:checked::before{transform:translateX(22px);background:var(--dark)}
 .f{display:grid;gap:5px;font-weight:600;font-size:15px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .f input,.f select,.f textarea{width:100%;min-height:46px;padding:9px 12px;border:2px solid #66717c;border-radius:4px;background:#0f1215;color:var(--ink);font:16px var(--sans)}
 .f ::placeholder{color:#8f9aa5;opacity:1}
 .sum{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);padding-top:14px;font-weight:700}
 .sum output{font:800 44px/1 var(--cond);color:var(--acc)}
+.term{font-size:15px;color:var(--mute)}.term b{color:var(--ink)}
 #msg{min-height:150px}#st{font-size:16px}
 #go{display:flex;flex-wrap:wrap;gap:12px}#go .btn{flex:1 1 180px}
+#ship{display:grid;gap:16px;border-top:2px solid var(--line);padding-top:20px}#ship h3{font-size:28px}
+.pay{align-items:flex-start}.pay small{display:block;font-size:15px;color:var(--mute)}
+.f .err{color:#ff9b75;font-size:15px}.f [aria-invalid=true]{border-color:var(--acc)}
+#ship details{font-size:15px;color:var(--mute)}#ship summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+#fm .btn[disabled]{opacity:.6;cursor:wait}
+#done{border:2px solid var(--acc);border-radius:4px;padding:clamp(20px,3vw,32px);display:grid;gap:14px;justify-items:start;scroll-margin-top:12px}#done:focus{outline:none}
 .contacts{display:flex;flex-wrap:wrap;gap:0 20px;font-size:15px;color:var(--mute)}
 .contacts a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-underline-offset:4px;overflow-wrap:anywhere}
 @media(max-width:680px){#order .in{grid-template-columns:minmax(0,1fr)}#order .view{position:static}
@@ -155,6 +174,13 @@ footer p{font-size:15px;color:var(--mute);margin-top:12px}footer .contacts{margi
 <div class="top"><h2>Готови модели</h2><p class="lead">Всеки готов модел е 10,00 €. Две плочи са 18,00 €. Показани са чертежите, които печатаме.</p></div>
 <div id="cats" role="group" aria-label="Категории"><button type="button" data-c="" aria-pressed="true">Всички</button><button type="button" data-c="car" aria-pressed="false">Коли</button><button type="button" data-c="moto" aria-pressed="false">Мотоциклети</button></div>
 <div id="grid"></div></div></section>
+<section class="band" id="real"><div class="in">
+<div class="top"><h2>Така изглеждат на живо</h2><p class="lead">Истински снимки на готови плочи. Натисни снимка, за да я увеличиш.</p></div>
+<div id="shots">
+<figure><button type="button" aria-label="Увеличи снимката на плочата за Opel Signum"><img src="real-signum.jpg" width="1200" height="900" loading="lazy" alt="Плоча с чертеж на Opel Signum, държана в ръка"></button><figcaption>Opel Signum</figcaption></figure>
+<figure><button type="button" aria-label="Увеличи снимката на плочата за VW Golf Mk5"><img src="real-golf.jpg" width="900" height="1200" loading="lazy" alt="Плоча с чертеж на VW Golf Mk5 пред самата кола"></button><figcaption>VW Golf Mk5</figcaption></figure>
+<figure><button type="button" aria-label="Увеличи снимката на плочата за Suzuki Baleno"><img src="real-baleno.jpg" width="630" height="840" loading="lazy" alt="Плоча с чертеж на Suzuki Baleno пред самата кола"></button><figcaption>Suzuki Baleno</figcaption></figure>
+</div></div></section>
 <dialog id="dlg" aria-label="Плоча отблизо"><img id="di" alt=""><div><b id="dn"></b><button class="btn" type="button">Затвори</button></div></dialog>
 
 <section class="band net" id="what"><div class="in">
@@ -183,7 +209,8 @@ footer p{font-size:15px;color:var(--mute);margin-top:12px}footer .contacts{margi
 <div id="plate" class="plate"><img id="bg" alt="" hidden><svg id="pv" viewBox="0 0 1219 800" role="img" aria-label="Преглед на плочата с твоите данни">
 <text id="t0" x="560" y="72" font-size="28" text-anchor="middle"></text><text id="t1" x="36" y="712" font-size="26"></text><text id="t2" x="36" y="745" font-size="21"></text><text id="t3" x="36" y="776" font-size="21"></text><text id="t4" x="412" y="745" font-size="21"></text><text id="t5" x="412" y="776" font-size="21"></text><text id="t6" x="1003" y="748" font-size="48" text-anchor="middle"></text></svg></div>
 </div>
-<img id="ph" width="1000" height="750" hidden alt=""><img id="ph2" width="1000" height="750" hidden alt=""></div>
+<div class="pic" id="pic" hidden><img id="ph" width="1000" height="750" alt=""><svg viewBox="0 0 1000 750" aria-hidden="true"><text id="n1" text-anchor="middle"></text></svg></div>
+<div class="pic" id="pic2" hidden><img id="ph2" width="1000" height="750" alt=""><svg viewBox="0 0 1000 750" aria-hidden="true"><text id="n2" text-anchor="middle"></text></svg></div></div>
 <button class="btn line" id="zoom" type="button">Увеличи прегледа</button>
 <p id="cap"></p></div>
 <form id="fm">
@@ -198,18 +225,30 @@ footer p{font-size:15px;color:var(--mute);margin-top:12px}footer .contacts{margi
 <label class="f">Голям надпис долу вдясно<input id="big" maxlength="20"></label>
 <div class="two"><label class="f">Двигател<input id="eng" maxlength="34"></label><label class="f">Мощност<input id="pow" maxlength="30"></label>
 <label class="f">Въртящ момент<input id="tor" maxlength="30"></label><label class="f">Макс. скорост<input id="spd" maxlength="20"></label></div></div>
-<label class="f" id="w-insta">Instagram име или друг надпис горе<input id="insta" maxlength="32" placeholder="напр. insta-твоето_име"></label>
+<label class="sw"><input type="checkbox" role="switch" id="on" checked autocomplete="off"><span>Надпис горе<small id="on-t"></small></span></label>
+<label class="f" id="w-insta">Instagram име или друг надпис<input id="insta" maxlength="32" placeholder="напр. insta-твоето_име"></label>
 <label class="f">Брой<input id="qty" type="number" inputmode="numeric" min="1" max="20" value="1"></label>
 <label class="f" id="w-model2" hidden>Втори модел<select id="model2" autocomplete="off"></select></label>
 <label class="f" id="w-insta2" hidden>Надпис на втората плоча<input id="insta2" maxlength="32" placeholder="същият като на първата"></label>
 <p id="more" hidden>Ако искаш различни модели, напиши ги в текста на поръчката.</p>
 <div class="sum"><span>Общо без доставка</span><output id="tot"></output></div>
+<p class="term"><b>Готова за 5 до 10 дни</b>, след като потвърдим поръчката. Доставката е с Еконт и се плаща отделно. Точната цена ти казваме при потвърждението.</p>
 <label class="f">Текст на поръчката (можеш да го допълниш)<textarea id="msg"></textarea></label>
-<button class="btn" type="submit">Копирай поръчката</button>
+<div id="ship" hidden><h3>Доставка и плащане</h3>
+<label class="f">Име и фамилия<input id="name" autocomplete="name" maxlength="80"></label>
+<label class="f">Телефон<input id="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="напр. 0888 123 456"></label>
+<div class="two"><label class="f">Град<input id="city" autocomplete="address-level2" maxlength="60"></label><label class="f">Офис на Еконт<input id="office" autocomplete="off" maxlength="120" placeholder="име или адрес на офиса"></label></div>
+<fieldset><legend>Как ще платиш</legend>
+<label class="opt3 pay"><input type="radio" name="p" value="cod" checked><span>Наложен платеж<small>Плащаш, когато вземеш пратката.</small></span></label>
+<label class="opt3 pay"><input type="radio" name="p" value="bank"><span>Банков превод<small>Пращаме ти данните за превода, когато потвърдим поръчката.</small></span></label></fieldset>
+<details><summary>Какво правим с данните ти</summary><p>Името, телефонът, градът и офисът ни трябват само за да потвърдим и изпратим поръчката. Пазим ги в таблица в Google, а на Еконт даваме нужното за доставката. Ако искаш да ги изтрием, кажи ни, когато се свържем с теб.</p></details></div>
+<button class="btn" type="submit" id="send">Копирай поръчката</button>
 <p id="st" role="status"></p>
 <div id="go" hidden></div>
 <div class="contacts" data-contacts></div>
-</form></div></section>
+</form>
+<div id="done" tabindex="-1" hidden><h3>Поръчката е приета</h3><p>Номерът ти е <b id="num"></b>. Запиши си го.</p><p id="next"></p><button class="btn line" id="again" type="button">Направи нова поръчка</button></div>
+</div></section>
 
 <section class="band" id="prices"><div class="in"><h2>Цени</h2><ul>
 <li><h3>Готов модел</h3><p>Един от осемте чертежа горе, без Instagram име.</p><b>10,00 €</b></li>
@@ -218,23 +257,28 @@ footer p{font-size:15px;color:var(--mute);margin-top:12px}footer .contacts{margi
 <li><h3>По поръчка</h3><p>Нов чертеж на твоята кола или мотор, с твоите данни и име. Две плочи са 28,00 €.</p><b>15,00 €</b></li></ul></div></section>
 
 <section class="band paper"><div class="in"><h2>От поръчката до плочата</h2><ol class="how">
-<li><h3>Пращаш данните</h3><p>Копираш поръчката от формата и ни я изпращаш. Доставката и плащането уточняваме там.</p></li>
+<li><h3>Пращаш данните</h3><p id="how1">Копираш поръчката от формата и ни я изпращаш. Доставката и плащането уточняваме там.</p></li>
 <li><h3>Одобряваш чертежа</h3><p>При плоча по поръчка виждаш визуализация, преди да пуснем печата.</p></li>
-<li><h3>Принтираме</h3><p>Печатаме плочата в черно и бяло и я опаковаме.</p></li></ol></div></section>
+<li><h3>Принтираме</h3><p>Плочата е готова за 5 до 10 дни, след като потвърдим поръчката. Опаковаме я и я пращаме с Еконт.</p></li></ol></div></section>
 
 <footer class="band net"><div class="in"><div><h2>Blueprint плочи</h2><div class="contacts" data-contacts></div><p>Марките и логата принадлежат на своите собственици. Плочите не са официален продукт на производителите.</p></div><a class="btn" href="#order">Поръчай плоча</a></div></footer>
 
 <script>{
+// АДРЕС НА ТАБЛИЦАТА: постави адреса от Google, който завършва на /exec. Докато е празен, поръчката само се копира.
+const ORDER_URL='';
 // КОНТАКТИ: попълни между кавичките. Празно поле не се показва.
 const CONTACT={
  instagram:'', // само името, без @
  viber:''      // телефон, напр. 0888123456 или +359888123456
 };
-// ЦЕНИ в евроцентове (1250 = 12,50 €). Смени ги и в текста на страницата.
+// ЦЕНИ в евроцентове (1250 = 12,50 €). Смени ги и в текста на страницата, и в кода на таблицата.
 const PRICE={ready:1000,name:1250,custom:1500};
 const TWO={ready:1800,name:2300,custom:2800}; // цена за две плочи от същия вид
 // МОДЕЛИ: файл на снимката без .jpg, име, описание, ширина и височина на снимката, категория (car или moto)
 const M=[['signum-plate','Opel Signum','1.9 CDTI, 2007',1000,750,'car'],['golf-plate','VW Golf Mk5','1.6 MPI',1000,750,'car'],['ultrabee-plate','Sur-Ron Ultra Bee','HP, 2026',1000,750,'moto'],['derbi-plate','Derbi Senda 50','49,9 cc',1000,750,'moto'],['baleno-plate','Suzuki Baleno','1.6, 1999',1000,750,'car'],['superb','Škoda Superb','2.0 TDI, 2026',1000,750,'car'],['rav4','Toyota RAV4','Plug-In Hybrid, 2024',1000,750,'car'],['passat','VW Passat Variant','B6 2.0 TDI',1000,750,'car']];
+
+// Място на името върху готовите модели: среда x, долен край y, най-голяма ширина. Другите модели ползват NAME_AT.
+const NAME_AT=[490,108,600],NAMES={'golf-plate':[440,102,200],'baleno-plate':[450,104,240],'ultrabee-plate':[425,108,250],'derbi-plate':[425,108,250]};
 
 const $=i=>document.getElementById(i),eur=c=>(c/100).toFixed(2).replace('.',',')+' €';
 const show=c=>{$('grid').className=c;$('grid').innerHTML=M.filter(m=>!c||m[5]===c).map(([f,n,d,w,h])=>`<article><button class="z" type="button" data-z="${f}" aria-label="Увеличи снимката на ${n}"><img src="${f}.jpg" width="${w}" height="${h}" alt="Плоча с чертеж на ${n}" loading="lazy"><span>Увеличи</span></button><div class="r"><div><h3>${n}</h3><small>${d}</small></div><button class="btn" type="button" data-m="${f}" aria-label="Поръчай ${n}">Поръчай</button></div></article>`).join('')};
@@ -276,28 +320,34 @@ const plate=(s,insta)=>{ // рисува плоча 1 (s='') или плоча 2
  if(near&&bg.dataset.f!==key){bg.dataset.f=key;bg.hidden=false;bg.src=key+'-base.jpg'}
  $('plate'+s).style.aspectRatio=t.w+'/'+t.h;$('pv'+s).setAttribute('viewBox',`0 0 ${t.w} ${t.h}`);
  at('t0',t.top[0],t.top[1]);at('t1',36,y1);at('t2',36,y2);at('t3',36,y3);at('t4',t.x4,y2);at('t5',t.x4,y3);at('t6',t.x6,y6);
- w('t0',insta||'insta-твоето_име',t.top[2],28);w('t1','TECHNICAL SPECIFICATIONS - '+p('car'),765,26);w('t2',(t.lab||'Engine: ')+p('eng'),350,21);w('t3','Torque: '+p('tor'),350,21);w('t4','Max Power: '+p('pow'),800-t.x4,21);w('t5','Top Speed: '+p('spd'),800-t.x4,21);w('t6',p('big'),340,48)};let last='custom';
+ w('t0',insta,t.top[2],28);w('t1','TECHNICAL SPECIFICATIONS - '+p('car'),765,26);w('t2',(t.lab||'Engine: ')+p('eng'),350,21);w('t3','Torque: '+p('tor'),350,21);w('t4','Max Power: '+p('pow'),800-t.x4,21);w('t5','Top Speed: '+p('spd'),800-t.x4,21);w('t6',p('big'),340,48)};
+let last='custom',customOn=true; // customOn: дали плочата по поръчка е с надпис
+const pic=(s,m,name)=>{ // готов модел: чертежът и името върху него
+ $('ph'+s).src=m[0]+'.jpg';$('ph'+s).alt='Плоча с чертеж на '+m[1]+(name?' и надпис '+name:'');
+ const [x,y,max]=NAMES[m[0]]||NAME_AT,t=$(s?'n2':'n1');t.setAttribute('x',x);t.setAttribute('y',y);put(t.id,name,max,28)};
 const draw=()=>{
  const k=kind(),v=i=>$(i).value.trim(),c=k==='custom',n=Math.min(20,Math.max(1,parseInt($('qty').value)||1)),m=M.find(x=>x[0]===$('model').value);
+ // Надписът се включва и изключва и при трите вида. Готов модел с надпис е видът name, без надпис е ready.
+ const on=c?customOn:k==='name',ex='insta-твоето_име';$('on').checked=on;$('on-t').textContent=c?'Включен е в цената.':'Добавя '+eur(PRICE.name-PRICE.ready)+' на плоча.';
  // При смяна на вида или броя вторият модел се връща на първата възможност: същият като първия
  if(k!==last||n!==2){last=k;$('model2').value=$('body2').value=''}
  const two=n===2,m2=two&&!c&&M.find(x=>x[0]===$('model2').value&&x!==m),c2=two&&c&&!!$('body2').value;
- $('w-model2').hidden=!two||c;$('w-insta2').hidden=!two||k==='ready';$('more').hidden=n<3;$('ph2').hidden=!m2;if(m2){$('ph2').src=m2[0]+'.jpg';$('ph2').alt='Плоча с чертеж на '+m2[1]}
+ $('w-model2').hidden=!two||c;$('w-insta2').hidden=!two||!on;$('more').hidden=n<3;const n1=on?v('insta')||ex:'',n2=on?v('insta2')||n1:'',p2=m2||(two&&on&&v('insta2')&&m);$('pic2').hidden=!p2;if(p2)pic('2',p2,n2);
  $('w-custom2').hidden=!two||!c;[...$('w-custom2').children].slice(1).forEach(e=>e.hidden=!c2);$('plate2').hidden=!c2;
- $('w-custom').hidden=!c;$('w-model').hidden=c;$('w-insta').hidden=k==='ready';$('pvw').hidden=$('zoom').hidden=!c;$('ph').hidden=c;
- if(c){plate('',v('insta'));if(c2)plate('2',v('insta2')||v('insta'));
+ $('w-custom').hidden=!c;$('w-model').hidden=c;$('w-insta').hidden=!on;$('pvw').hidden=$('zoom').hidden=!c;$('pic').hidden=c;
+ if(c){plate('',n1);if(c2)plate('2',n2);
   $('cap').textContent='Чертежът и размерите тук са примерни. На твоята плоча ще са на твоята машина.'}
- else{$('ph').src=m[0]+'.jpg';$('ph').alt='Плоча с чертеж на '+m[1];$('cap').textContent=k==='name'?'Твоят надпис стои горе, над чертежа.':'Плочата идва с данните на модела.'}
+ else{pic('',m,n1);$('cap').textContent=k==='name'?'Твоят надпис стои горе, над чертежа.':'Плочата идва с данните на модела.'}
  const tot=Math.floor(n/2)*TWO[k]+n%2*PRICE[k];$('tot').textContent=eur(tot);
  const L=['Здравей! Искам да поръчам плоча.'];
  const o=i=>v(i)||'да се уточни',spec=s=>['Машина: '+o('car'+s),'Голям надпис: '+o('big'+s),'Двигател: '+o('eng'+s),'Мощност: '+o('pow'+s),'Въртящ момент: '+o('tor'+s),'Макс. скорост: '+o('spd'+s)];
- const i2=two&&k!=='ready'&&v('insta2');
+ const i2=two&&on&&v('insta2'),i1=on?o('insta'):'без надпис';
  L.push('Вид: '+(c?'по поръчка':k==='name'?'готов модел с име':'готов модел'));
- if(c2)L.push('','Плоча 1',...spec(''),'Надпис горе: '+o('insta'),'','Плоча 2',...spec('2'),'Надпис горе: '+(i2||o('insta')),'');
+ if(c2)L.push('','Плоча 1',...spec(''),'Надпис горе: '+i1,'','Плоча 2',...spec('2'),'Надпис горе: '+(i2||i1),'');
  else{L.push(...(c?spec(''):m2?['Модел 1: '+m[1],'Модел 2: '+m2[1]]:['Модел: '+m[1]]));
-  if(k!=='ready')L.push((i2?'Надпис 1: ':'Надпис горе: ')+o('insta'));if(i2)L.push('Надпис 2: '+i2)}
+  if(k!=='ready')L.push((i2?'Надпис 1: ':'Надпис горе: ')+i1);if(i2)L.push('Надпис 2: '+i2)}
  L.push('Брой: '+n,'Общо: '+eur(tot)+' без доставка');$('msg').value=L.join('\n');edited=false;$('st').textContent='';$('go').hidden=true};
-const upd=e=>{if(e.target.id!=='msg')return draw();if(e.type==='input'){edited=true;$('st').textContent='';$('go').hidden=true}};
+const upd=e=>{e.target.closest('.f')?.querySelector('.err')?.remove();e.target.removeAttribute('aria-invalid');if(e.target.closest('#ship')){$('st').textContent='';return}if(e.target.id==='on'){const x=e.target.checked;if(kind()==='custom')customOn=x;else{last=x?'name':'ready';$('k-'+last).checked=true}}if(e.target.id!=='msg')return draw();if(e.type==='input'){edited=true;$('st').textContent='';$('go').hidden=true}};
 $('fm').addEventListener('input',upd);$('fm').addEventListener('change',upd);
 
 // Копиране: първо веднага при натискането (работи и в Google Sites), после и по модерния начин
@@ -312,17 +362,43 @@ const copy=async()=>{
  try{await navigator.clipboard.writeText(s);ok=true}catch{}
  if(ok){m.blur();m.readOnly=false}else m.addEventListener('blur',()=>{m.readOnly=false},{once:true});
  return ok};
-$('fm').addEventListener('submit',async e=>{e.preventDefault();if(!edited)draw();
+const fail=(i,s)=>{const f=$(i),b=f.closest('.f');b.querySelector('.err')?.remove();const m=document.createElement('span');m.className='err';m.textContent=s;b.append(m);f.setAttribute('aria-invalid','true');$('st').textContent=s;f.focus()};
+
+// Изпращане към таблицата. При повторен опит със същите данни номерът на опита е същият, за да не се запише два пъти.
+let busy=false,sent='',sid='';
+const send=async()=>{
+ const v=i=>$(i).value.trim();
+ for(const [i,s] of [['name','Напиши име и фамилия.'],['phone','Напиши телефон, за да потвърдим поръчката.'],['city','Напиши града.'],['office','Напиши офиса на Еконт.']])if(!v(i))return fail(i,s);
+ if(!/^\+?\d{9,15}$/.test(v('phone').replace(/[\s().\/-]/g,'')))return fail('phone','Провери телефона, напр. 0888 123 456.');
+ if(!v('msg'))return fail('msg','Напиши какво поръчваш.');
+ const k=kind(),n=Number($('qty').value),pay=document.querySelector('[name=p]:checked').value,data={kind:k,qty:n,total:Math.floor(n/2)*TWO[k]+n%2*PRICE[k],details:v('msg'),name:v('name'),phone:v('phone'),city:v('city'),office:v('office'),payment:pay},key=JSON.stringify(data);
+ if(key!==sent){sent=key;sid=Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join('')}
+ const ac=new AbortController(),t=setTimeout(()=>ac.abort(),30000);
+ busy=true;$('send').disabled=true;$('send').textContent='Изпращаме…';$('st').textContent='';
+ try{const r=await fetch(ORDER_URL,{method:'POST',body:JSON.stringify({...data,id:sid}),signal:ac.signal}),j=await r.json();
+  if(!j.ok)throw 0;
+  sent='';$('num').textContent='№ '+j.number;$('next').textContent='Ще ти се обадим на '+data.phone+', за да потвърдим поръчката'+(pay==='bank'?' и да ти дадем данните за превода.':'.');
+  $('fm').hidden=true;$('done').hidden=false;$('done').focus({preventScroll:true});$('done').scrollIntoView({block:'center'})
+ }catch{$('st').textContent='Не получихме потвърждение. Провери интернета и натисни „Изпрати поръчката“ пак. Данните ти са запазени и няма да се запише два пъти.'}
+ finally{clearTimeout(t);busy=false;$('send').disabled=false;$('send').textContent='Изпрати поръчката'}};
+const reopen=()=>{$('done').hidden=true;$('fm').hidden=false};
+$('again').addEventListener('click',()=>{reopen();$('qty').value=1;draw();$('fm').scrollIntoView({block:'start'})});
+if(ORDER_URL){$('ship').hidden=false;$('send').textContent='Изпрати поръчката';$('fm').querySelector('[data-contacts]').hidden=!LINKS.length;
+ $('how1').textContent='Попълваш формата и я изпращаш. Обаждаме ти се, за да потвърдим доставката и плащането.'}
+
+$('fm').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;if(!edited)draw();
  const miss=!edited&&kind()==='custom'&&['car','car2'].find(i=>(i==='car'||!$('plate2').hidden)&&!$(i).value.trim());
- if(miss){$('st').textContent='Напиши марка, модел и година '+(miss==='car'?'на машината си':'и за втората плоча')+', за да подготвим поръчката.';$(miss).focus();return}
+ if(miss)return fail(miss,'Напиши марка, модел и година '+(miss==='car'?'на машината си':'и за втората плоча')+', за да подготвим поръчката.');
+ if(ORDER_URL)return send();
  const ok=await copy(),where=LINKS.length?'Отвори чата с нас и постави текста там.':'Постави текста в съобщение до нас.';
  $('st').textContent=ok?'Копирано, но още не е изпратено. '+where:'Текстът е маркиран. Задръж върху него и избери „Копирай“ (на компютър: Ctrl+C). '+where;
  $('go').hidden=!LINKS.length});
 
 $('grid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.z){const m=M.find(x=>x[0]===b.dataset.z);$('di').src=m[0]+'.jpg';$('di').alt='Плоча с чертеж на '+m[1];$('dn').textContent=m[1];$('dlg').showModal();return}
+ if(!b.dataset.z)reopen();if(b.dataset.z){const m=M.find(x=>x[0]===b.dataset.z);$('di').src=m[0]+'.jpg';$('di').alt='Плоча с чертеж на '+m[1];$('dn').textContent=m[1];$('dlg').showModal();return}
  $('k-ready').checked=true;$('model').value=b.dataset.m;$('model2').value='';draw();
  (matchMedia('(max-width:680px)').matches?$('fm'):$('order')).scrollIntoView({block:'start'})});
+$('shots').addEventListener('click',e=>{const f=e.target.closest('button')?.parentNode,i=f?.querySelector('img');if(!i)return;$('di').src=i.getAttribute('src');$('di').alt=i.alt;$('dn').textContent=f.querySelector('figcaption').textContent;$('dlg').showModal()});
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg')||e.target.closest('button'))$('dlg').close()});
 
 // Менюто и бутоните към секции превъртат с код, защото в Google Sites връзките с # може да не работят
