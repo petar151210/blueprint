@@ -99,7 +99,7 @@ dialog img{max-height:76vh;width:auto;margin:auto}dialog div{display:flex;justif
 @keyframes dr{to{stroke-dashoffset:0}}@keyframes fi{to{opacity:1}}
 .spec{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:clamp(56px,7vw,100px)}
 .dim{display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:14px}
-.dim img{width:100%}
+.dim img{width:100%;aspect-ratio:250/166;object-fit:cover}
 .dim span{display:flex;align-items:center;gap:12px;font:600 21px var(--cond);white-space:nowrap}
 .dim span::before,.dim span::after{content:"";flex:1;height:12px;border-left:2px solid var(--acc);background:linear-gradient(var(--acc),var(--acc)) center/100% 2px no-repeat}
 .dim span::after{border-left:0;border-right:2px solid var(--acc)}
@@ -195,7 +195,7 @@ footer p{font-size:15px;color:var(--mute);margin-top:12px}footer .contacts{margi
 </svg><figcaption>Хечбек, страничен изглед, размери в милиметри</figcaption></figure></div>
 
 <div class="spec">
-<div class="dim"><img src="derbi.jpg" width="810" height="607" loading="lazy" alt="Плоча с чертеж на Derbi Senda 50, снимана отблизо"><span class="v">166 мм</span><span>250 мм</span></div>
+<div class="dim"><img src="superb.jpg" width="1000" height="750" loading="lazy" alt="Чертеж на Škoda Superb с размерите на плочата, 250 на 166 мм"><span class="v">166 мм</span><span>250 мм</span></div>
 <div><h2>Твърда плоча, не хартия</h2><dl>
 <dt>Релефни линии</dt><dd>Белият чертеж стои 0,8 мм над черната основа.</dd>
 <dt>Плътна основа</dt><dd>1,6 мм PLA. Не се мачка и не ѝ трябва рамка.</dd>
@@ -241,7 +241,7 @@ footer p{font-size:15px;color:var(--mute);margin-top:12px}footer .contacts{margi
 <fieldset><legend>Как ще платиш</legend>
 <label class="opt3 pay"><input type="radio" name="p" value="cod" checked><span>Наложен платеж<small>Плащаш, когато вземеш пратката.</small></span></label>
 <label class="opt3 pay"><input type="radio" name="p" value="bank"><span>Банков превод<small>Пращаме ти данните за превода, когато потвърдим поръчката.</small></span></label></fieldset>
-<details><summary>Какво правим с данните ти</summary><p>Името, телефонът, градът и офисът ни трябват само за да потвърдим и изпратим поръчката. Пазим ги в таблица в Google, а на Еконт даваме нужното за доставката. Ако искаш да ги изтрием, кажи ни, когато се свържем с теб.</p></details></div>
+<details><summary>Какво правим с данните ти</summary><p>Името, телефонът, градът и офисът ни трябват само за да потвърдим и изпратим поръчката. <span id="keep">Пазим ги в таблица в Google</span>, а на Еконт даваме нужното за доставката. Ако искаш да ги изтрием, кажи ни.</p></details></div>
 <button class="btn" type="submit" id="send">Копирай поръчката</button>
 <p id="st" role="status"></p>
 <div id="go" hidden></div>
@@ -268,6 +268,7 @@ footer p{font-size:15px;color:var(--mute);margin-top:12px}footer .contacts{margi
 const ORDER_URL='';
 // КОНТАКТИ: попълни между кавичките. Празно поле не се показва.
 const CONTACT={
+ email:'14710.dimi09@gmail.com', // вижда се в сайта; докато няма таблица, поръчките идват тук
  instagram:'', // само името, без @
  viber:''      // телефон, напр. 0888123456 или +359888123456
 };
@@ -305,7 +306,8 @@ hint('');$('body').addEventListener('change',()=>hint(''));$('body2').addEventLi
 
 // Контакти: във футъра, под бутона за поръчка и като бутони след копиране
 const ig=CONTACT.instagram.trim().replace(/^@/,''),vb=CONTACT.viber.trim(),num=vb.replace(/\D/g,'').replace(/^00/,'').replace(/^0/,'359');
-const LINKS=[];
+const LINKS=[],mail=CONTACT.email.trim(),byMail=!ORDER_URL&&!!mail;
+if(mail)LINKS.push({text:'Имейл: '+mail,btn:'Пиши ни',url:'mailto:'+mail});
 if(ig)LINKS.push({text:'Instagram: @'+ig,btn:'Отвори Instagram',url:'https://www.instagram.com/'+encodeURIComponent(ig)+'/'});
 if(num)LINKS.push({text:'Viber: '+vb,btn:'Отвори Viber',url:'viber://chat?number=%2B'+num});
 const link=(l,text,cls)=>{const a=document.createElement('a');a.href=l.url;a.target='_blank';a.rel='noopener';a.textContent=text;if(cls)a.className=cls;return a};
@@ -347,15 +349,15 @@ const draw=()=>{
  else{L.push(...(c?spec(''):m2?['Модел 1: '+m[1],'Модел 2: '+m2[1]]:['Модел: '+m[1]]));
   if(k!=='ready')L.push((i2?'Надпис 1: ':'Надпис горе: ')+i1);if(i2)L.push('Надпис 2: '+i2)}
  L.push('Брой: '+n,'Общо: '+eur(tot)+' без доставка');$('msg').value=L.join('\n');edited=false;$('st').textContent='';$('go').hidden=true};
-const upd=e=>{e.target.closest('.f')?.querySelector('.err')?.remove();e.target.removeAttribute('aria-invalid');if(e.target.closest('#ship')){$('st').textContent='';return}if(e.target.id==='on'){const x=e.target.checked;if(kind()==='custom')customOn=x;else{last=x?'name':'ready';$('k-'+last).checked=true}}if(e.target.id!=='msg')return draw();if(e.type==='input'){edited=true;$('st').textContent='';$('go').hidden=true}};
+const upd=e=>{e.target.closest('.f')?.querySelector('.err')?.remove();e.target.removeAttribute('aria-invalid');if(e.target.closest('#ship')){$('st').textContent='';$('go').hidden=true;return}if(e.target.id==='on'){const x=e.target.checked;if(kind()==='custom')customOn=x;else{last=x?'name':'ready';$('k-'+last).checked=true}}if(e.target.id!=='msg')return draw();if(e.type==='input'){edited=true;$('st').textContent='';$('go').hidden=true}};
 $('fm').addEventListener('input',upd);$('fm').addEventListener('change',upd);
 
 // Копиране: първо веднага при натискането (работи и в Google Sites), после и по модерния начин
-const copy=async()=>{
- const m=$('msg'),s=m.value;let ok=false;
+const copy=async(s=$('msg').value)=>{
+ const m=$('msg');let ok=false;
  const set=e=>{e.clipboardData.setData('text/plain',s);e.preventDefault();ok=true};
  m.readOnly=true; // за да не излиза клавиатурата на телефона
- m.focus({preventScroll:true});m.select();m.setSelectionRange(0,s.length);
+ m.focus({preventScroll:true});m.select();m.setSelectionRange(0,m.value.length);
  document.addEventListener('copy',set);
  try{if(!document.execCommand('copy'))ok=false}catch{ok=false}
  document.removeEventListener('copy',set);
@@ -366,11 +368,27 @@ const fail=(i,s)=>{const f=$(i),b=f.closest('.f');b.querySelector('.err')?.remov
 
 // Изпращане към таблицата. При повторен опит със същите данни номерът на опита е същият, за да не се запише два пъти.
 let busy=false,sent='',sid='';
-const send=async()=>{
- const v=i=>$(i).value.trim();
+const v=i=>$(i).value.trim();
+const ready=()=>{ // проверява данните за доставка
  for(const [i,s] of [['name','Напиши име и фамилия.'],['phone','Напиши телефон, за да потвърдим поръчката.'],['city','Напиши града.'],['office','Напиши офиса на Еконт.']])if(!v(i))return fail(i,s);
  if(!/^\+?\d{9,15}$/.test(v('phone').replace(/[\s().\/-]/g,'')))return fail('phone','Провери телефона, напр. 0888 123 456.');
  if(!v('msg'))return fail('msg','Напиши какво поръчваш.');
+ return true};
+// Докато няма таблица: готово писмо. На телефон се отваря веднага, на компютър клиентът избира пощата си.
+const letter=async()=>{
+ if(!ready())return;
+ const pay=document.querySelector('[name=p]:checked').parentNode.querySelector('span').firstChild.data,enc=encodeURIComponent,
+  body=[v('msg'),'','Име: '+v('name'),'Телефон: '+v('phone'),'Град: '+v('city'),'Офис на Еконт: '+v('office'),'Плащане: '+pay].join('\n'),
+  head='Поръчка за blueprint плоча',phone=matchMedia('(pointer:coarse)').matches,
+  to=b=>'mailto:'+mail+'?subject='+enc(head)+'&body='+enc(b.replace(/\n/g,'\r\n'));
+ let url=to(body);if(!phone&&url.length>1900)url=to('Постави тук копираната поръчка с Ctrl+V.'); // дългите писма не се отварят в някои програми
+ const app=link({url},phone?'Отвори писмото пак':'Друга програма за поща','btn line'),web=link({url:'https://mail.google.com/mail/?view=cm&fs=1&to='+enc(mail)+'&su='+enc(head)+'&body='+enc(body)},'Отвори в Gmail','btn');
+ $('go').replaceChildren(...(phone?[app]:[web,app]));$('go').hidden=false;
+ const done=copy(body);if(phone)app.click();
+ const ok=await done;
+ $('st').textContent='Поръчката още не е изпратена. '+(phone?'Натисни „Изпрати“ в писмото, което се отвори.':'Отвори готовото писмо от бутоните долу и натисни „Изпрати“ в пощата си.')+' Ако писмото не се отвори, '+(ok?'постави копирания текст в имейл':'напиши')+' до '+mail+'.'};
+const send=async()=>{
+ if(!ready())return;
  const k=kind(),n=Number($('qty').value),pay=document.querySelector('[name=p]:checked').value,data={kind:k,qty:n,total:Math.floor(n/2)*TWO[k]+n%2*PRICE[k],details:v('msg'),name:v('name'),phone:v('phone'),city:v('city'),office:v('office'),payment:pay},key=JSON.stringify(data);
  if(key!==sent){sent=key;sid=Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join('')}
  const ac=new AbortController(),t=setTimeout(()=>ac.abort(),30000);
@@ -383,13 +401,15 @@ const send=async()=>{
  finally{clearTimeout(t);busy=false;$('send').disabled=false;$('send').textContent='Изпрати поръчката'}};
 const reopen=()=>{$('done').hidden=true;$('fm').hidden=false};
 $('again').addEventListener('click',()=>{reopen();$('qty').value=1;draw();$('fm').scrollIntoView({block:'start'})});
+if(byMail){$('ship').hidden=false;$('send').textContent='Изпрати по имейл';$('keep').textContent='Идват при нас по имейл';
+ $('how1').textContent='Попълваш формата и ни пращаш готовото писмо. Обаждаме ти се, за да потвърдим доставката и плащането.'}
 if(ORDER_URL){$('ship').hidden=false;$('send').textContent='Изпрати поръчката';$('fm').querySelector('[data-contacts]').hidden=!LINKS.length;
  $('how1').textContent='Попълваш формата и я изпращаш. Обаждаме ти се, за да потвърдим доставката и плащането.'}
 
 $('fm').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;if(!edited)draw();
  const miss=!edited&&kind()==='custom'&&['car','car2'].find(i=>(i==='car'||!$('plate2').hidden)&&!$(i).value.trim());
  if(miss)return fail(miss,'Напиши марка, модел и година '+(miss==='car'?'на машината си':'и за втората плоча')+', за да подготвим поръчката.');
- if(ORDER_URL)return send();
+ if(ORDER_URL)return send();if(byMail)return letter();
  const ok=await copy(),where=LINKS.length?'Отвори чата с нас и постави текста там.':'Постави текста в съобщение до нас.';
  $('st').textContent=ok?'Копирано, но още не е изпратено. '+where:'Текстът е маркиран. Задръж върху него и избери „Копирай“ (на компютър: Ctrl+C). '+where;
  $('go').hidden=!LINKS.length});
