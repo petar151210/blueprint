@@ -234,6 +234,9 @@ $('fm').addEventListener('submit',async e=>{e.preventDefault();draw();
 $('grid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('k-ready').checked=true;$('model').value=b.dataset.m;draw();
  (matchMedia('(max-width:680px)').matches?$('fm'):$('order')).scrollIntoView({block:'start'})});
 
+// Менюто и бутоните към секции превъртат с код, защото в Google Sites връзките с # може да не работят
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href').slice(1));if(!t)return;e.preventDefault();t.scrollIntoView({block:'start'})}));
+
 $('zoom').addEventListener('click',()=>{const on=$('pvw').classList.toggle('big');$('zoom').textContent=on?'Намали прегледа':'Увеличи прегледа'});
 
 // На телефон полето се качва под менюто, за да не го закрива клавиатурата
